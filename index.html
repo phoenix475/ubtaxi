@@ -722,7 +722,8 @@ const CONFIG = {
   center: { lat: 48.8566, lon: 2.3522, radiusKm: 80 }, // centre de la zone : les adresses proches sont proposées en premier
   evtc: "EVTC000000000",            // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
-  formEndpoint: "",                 // facultatif : adresse Formspree/Web3Forms pour recevoir les réservations par e-mail
+  formEndpoint: "",
+  googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à taxiub.fr ; vide = service gratuit de l'État                 // facultatif : adresse Formspree/Web3Forms pour recevoir les réservations par e-mail
   miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
   pricing: {
     perKm: 3,          // prix au kilomètre (berline et van)
@@ -800,21 +801,41 @@ const PLACES = [
     sync();
   });
 
-  // Autocomplétion d'adresses (Géoplateforme IGN, gratuite) + lieux fréquents
+  // Autocomplétion d'adresses : Google Places si clé, sinon Géoplateforme IGN (gratuite) + lieux fréquents
   const placeToItem = p => ({ label: p.name, sub: p.sub, lat: p.lat, lon: p.lon, zone: p.zone, k: p.k, star: true });
   const zoneOf = props => (props.postcode || "").startsWith("75") ? "paris" : null;
+  const GK = CONFIG.googleKey, gHead = (mask) => ({ "Content-Type": "application/json", "X-Goog-Api-Key": GK, ...(mask ? { "X-Goog-FieldMask": mask } : {}) });
+  const tok = {}; const session = id => tok[id] || (tok[id] = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)));
+  async function gDetails(placeId, sess) {
+    const r = await fetch(`https://places.googleapis.com/v1/places/${placeId}?languageCode=fr` + (sess ? "&sessionToken=" + sess : ""), { headers: gHead("location,addressComponents") });
+    const j = await r.json(); if (!j.location) throw 0;
+    const cp = (j.addressComponents || []).find(c => c.types.includes("postal_code"));
+    return { lat: j.location.latitude, lon: j.location.longitude, zone: cp && cp.longText.startsWith("75") ? "paris" : null };
+  }
   function pick(input, it) {
-    input.value = it.label;
-    Object.assign(input.dataset, { lat: it.lat, lon: it.lon, zone: it.zone || "" });
+    input.value = it.label + (it.placeId && it.sub ? ", " + it.sub : "");
+    Object.assign(input.dataset, { lat: it.lat || "", lon: it.lon || "", zone: it.zone || "" });
+    if (!it.lat) delete input.dataset.lat;
     input.closest(".f").classList.remove("bad");
     closeList(input);
+    const pr = it.placeId ? gDetails(it.placeId, tok[input.id]).then(c => { if (input._p === pr) Object.assign(input.dataset, { lat: c.lat, lon: c.lon, zone: c.zone || "" }); }).catch(() => {}).finally(() => { delete tok[input.id]; }) : null;
+    input._p = pr;
   }
   function closeList(input) { const ul = $("#" + input.id + "-list"); ul.hidden = true; input.setAttribute("aria-expanded", "false"); }
-  async function search(q) {
+  async function gSearch(q, id) {
+    const c = CONFIG.center;
+    const r = await fetch("https://places.googleapis.com/v1/places:autocomplete", { method: "POST", headers: gHead(), body: JSON.stringify({ input: q, languageCode: "fr", includedRegionCodes: ["fr"], sessionToken: session(id), locationBias: { circle: { center: { latitude: c.lat, longitude: c.lon }, radius: 50000 } } }) });
+    const j = await r.json(); if (!r.ok) throw 0;
+    return (j.suggestions || []).filter(s => s.placePrediction).slice(0, 5).map(s => { const p = s.placePrediction, f = p.structuredFormat || {}; return { label: f.mainText ? f.mainText.text : p.text.text, sub: f.secondaryText ? f.secondaryText.text : "", placeId: p.placeId, k: "⌖" }; });
+  }
+  async function search(q, id) {
     const nq = norm(q);
     const local = PLACES.filter(p => norm(p.name + " " + p.sub + " " + (p.quick || "")).includes(nq)).slice(0, 4).map(placeToItem);
     let remote = [];
-    if (q.trim().length >= 3) {
+    if (q.trim().length >= 3 && GK) {
+      try { remote = await gSearch(q, id || "x"); } catch (e) { remote = []; }
+    }
+    if (q.trim().length >= 3 && !remote.length) {
       try {
         const c = CONFIG.center;
         const r = await fetch(`https://data.geopf.fr/geocodage/search?autocomplete=1&limit=10&lat=${c.lat}&lon=${c.lon}&q=` + encodeURIComponent(q));
@@ -851,10 +872,10 @@ const PLACES = [
       if (idx >= 0) input.setAttribute("aria-activedescendant", input.id + "-o" + idx); else input.removeAttribute("aria-activedescendant");
     };
     input.addEventListener("input", () => {
-      delete input.dataset.lat; delete input.dataset.lon; input.dataset.zone = "";
+      delete input.dataset.lat; delete input.dataset.lon; input.dataset.zone = ""; input._p = null;
       clearTimeout(timer); const q = input.value;
       if (q.trim().length < 2) { items = []; render(); return; }
-      timer = setTimeout(async () => { const r = await search(q); if (input.value === q) { items = r; idx = -1; render(); } }, 220);
+      timer = setTimeout(async () => { const r = await search(q, input.id); if (input.value === q) { items = r; idx = -1; render(); } }, 220);
     });
     input.addEventListener("focus", () => { if (!input.value) { items = PLACES.filter(p => p.quick).map(placeToItem); idx = -1; render(); } });
     input.addEventListener("keydown", e => {
@@ -867,9 +888,12 @@ const PLACES = [
     input.addEventListener("blur", () => setTimeout(() => closeList(input), 150));
   });
   async function ensureCoords(input) {
+    if (input._p) await input._p;
     if (input.dataset.lat || input.value.trim().length < 3) return;
-    const r = await search(input.value);
-    if (r[0]) Object.assign(input.dataset, { lat: r[0].lat, lon: r[0].lon, zone: r[0].zone || "" });
+    const r = await search(input.value, input.id);
+    if (!r[0]) return;
+    if (r[0].placeId) { try { const c = await gDetails(r[0].placeId, tok[input.id]); delete tok[input.id]; Object.assign(input.dataset, { lat: c.lat, lon: c.lon, zone: c.zone || "" }); } catch (e) {} }
+    else Object.assign(input.dataset, { lat: r[0].lat, lon: r[0].lon, zone: r[0].zone || "" });
   }
 
   // Distance par la route (OSRM), à défaut à vol d'oiseau × 1,35
@@ -879,6 +903,12 @@ const PLACES = [
     const key = [a.lat, a.lon, b.lat, b.lon].map(x => (+x).toFixed(4)).join(",");
     if (cache[key]) return cache[key];
     let d = hav(a, b) * 1.35;
+    if (GK) try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+      const r = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", { method: "POST", signal: ctl.signal, headers: gHead("routes.distanceMeters"), body: JSON.stringify({ origin: { location: { latLng: { latitude: +a.lat, longitude: +a.lon } } }, destination: { location: { latLng: { latitude: +b.lat, longitude: +b.lon } } }, travelMode: "DRIVE" }) });
+      clearTimeout(t); const j = await r.json();
+      if (j.routes && j.routes[0] && j.routes[0].distanceMeters) return cache[key] = j.routes[0].distanceMeters / 1000;
+    } catch (e) {}
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
       const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`, { signal: ctl.signal });
