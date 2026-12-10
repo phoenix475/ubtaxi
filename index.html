@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UBTAXI · Chauffeur privé VTC · Aéroports, gares, trajets pro</title>
+<meta name="description" content="UBTAXI, votre chauffeur privé VTC 24 h/24 : transferts aéroports et gares, trajets professionnels, soirées et longues distances. Prix fixe annoncé avant le départ.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:title" content="UBTAXI · Chauffeur privé VTC">
+<meta property="og:description" content="Prix fixe annoncé avant le départ. Disponible 24 h/24.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="assets/img/hero-chauffeur.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --yellow: #FFC21A;
+  --yellow-2: #F2B200;
+  --black: #111111;
+  --ink: #1A1A1A;
+  --grey: #5F6368;
+  --soft: #F5F5F3;
+  --line: #E6E6E2;
+  --white: #FFFFFF;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+.eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.eyebrow::before { content: ""; display: inline-block; width: 22px; height: 3px; background: var(--yellow); vertical-align: middle; margin-right: 10px; border-radius: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 10px; border: 0; font: 700 1rem/1 var(--font); text-decoration: none; cursor: pointer; transition: background .2s, transform .15s, color .2s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.btn-y { background: var(--yellow); color: var(--black); }
+.btn-y:hover { background: var(--yellow-2); }
+.btn-k { background: var(--black); color: #fff; }
+.btn-k:hover { background: #2a2a2a; }
+.btn-o { background: transparent; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); }
+.btn-o:hover { background: var(--black); color: #fff; }
+
+/* En-tête */
+.top { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+.top .logo img { height: 40px; width: auto; }
+.nav { display: flex; gap: 26px; margin-left: auto; }
+.nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink); padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.nav a:hover { border-bottom-color: var(--yellow); }
+.top-cta { display: flex; gap: 10px; }
+.top-cta .btn { min-height: 44px; padding: 0 18px; font-size: .93rem; }
+@media (max-width: 1020px) { .nav { display: none; } .top-cta { margin-left: auto; } }
+@media (max-width: 560px) { .top .wrap { height: 64px; } .top .logo img { height: 34px; } .top-cta .btn-y { display: none; } .top-cta .btn-k span { display: none; } .top-cta .btn-k { width: 44px; padding: 0; } }
+
+/* Hero photo + réservation */
+.hero { position: relative; color: #fff; background: #111 url("assets/img/hero-chauffeur.webp") 62% 40% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.65) 42%, rgba(10,10,10,.12) 75%), linear-gradient(0deg, rgba(10,10,10,.55), transparent 40%); }
+.hero .wrap { position: relative; padding-top: 110px; padding-bottom: 46px; min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero .tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); padding: 7px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.hero .tag i { width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 4px rgba(61,220,132,.25); flex-shrink: 0; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; max-width: 15ch; margin: 18px 0 16px; }
+.hero h1 span { color: var(--yellow); }
+.hero .sub { font-size: 1.15rem; max-width: 46ch; color: rgba(255,255,255,.88); }
+.hero .stars { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; margin-top: 22px; font-size: .95rem; color: rgba(255,255,255,.9); font-weight: 600; }
+.hero .stars span { display: inline-flex; align-items: center; gap: 8px; }
+.hero .stars svg { width: 18px; height: 18px; color: var(--yellow); }
+@media (max-width: 760px) {
+  .hero { background: linear-gradient(180deg, rgba(10,10,10,.3) 0, rgba(10,10,10,.7) 300px, #111 500px), url("assets/img/hero-chauffeur.webp") 64% 0 / auto 520px no-repeat, #111; }
+  .hero::before { display: none; }
+  .hero .wrap { min-height: 0; padding-top: 170px; padding-bottom: 28px; padding-inline: 14px; }
+  .hero .wrap > :not(.booking) { margin-inline: 8px; }
+}
+
+/* Barre de réservation par étapes */
+.booking { background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); margin-top: 38px; padding: 18px; }
+.bk-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.booking-tabs { display: flex; gap: 6px; }
+.booking-tabs label { cursor: pointer; }
+.booking-tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.booking-tabs span { display: inline-block; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: .9rem; background: var(--soft); color: var(--grey); transition: background .2s, color .2s; }
+.booking-tabs input:checked + span { background: var(--black); color: #fff; }
+.booking-tabs input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.bk-steps { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; counter-reset: k; }
+.bk-steps li { counter-increment: k; display: flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 700; color: #9b9ea3; }
+.bk-steps li::before { content: counter(k); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--grey); font-size: .78rem; }
+.bk-steps li.on { color: var(--black); }
+.bk-steps li.on::before { background: var(--yellow); color: var(--black); }
+.bk-steps li.ok::before { content: "✓"; background: var(--black); color: var(--yellow); }
+.booking [hidden] { display: none !important; }
+.bk-grid { display: grid; grid-template-columns: 1.5fr 1.5fr 1.05fr .85fr .95fr auto; gap: 10px; align-items: end; }
+.bk-grid > * { min-width: 0; }
+.f { display: grid; gap: 5px; position: relative; min-width: 0; }
+.f > label, .lbl2 { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--grey); padding-left: 2px; }
+.f input, .f select, .f textarea { width: 100%; min-width: 0; height: 52px; border: 1.5px solid var(--line); border-radius: 10px; background-color: var(--soft); padding: 0 14px; font: 600 .98rem var(--font); color: var(--ink); transition: border-color .2s, background-color .2s; appearance: none; -webkit-appearance: none; }
+.f.ic-l input, .f.ic-l select { padding-left: 40px; }
+.f textarea { height: 52px; min-height: 52px; padding: 14px; resize: vertical; }
+.f select { padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--black); background-color: #fff; }
+.f input::placeholder, .f textarea::placeholder { color: #9b9ea3; font-weight: 500; }
+.f .ic { position: absolute; left: 13px; bottom: 16px; width: 19px; height: 19px; color: var(--black); pointer-events: none; }
+.f .ic.dot { width: 12px; height: 12px; left: 16px; bottom: 20px; border-radius: 50%; border: 3px solid var(--black); }
+.f .ic.pin { color: #E53935; }
+.f.bad input { border-color: #E53935; background-color: #FFF5F5; }
+.f-dt .ic { display: none; }
+.f.ic-l.f-dt input { padding-left: 12px; padding-right: 8px; }
+.booking .btn { height: 52px; }
+.bk-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--grey); }
+.bk-foot b { color: var(--ink); }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.quick small { font-weight: 600; margin-right: 2px; }
+.quick button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font: 600 .8rem var(--font); cursor: pointer; color: var(--ink); }
+.quick button:hover { border-color: var(--black); }
+.err { display: none; color: #C62828; font-weight: 700; font-size: .88rem; margin: 10px 0 0; }
+.err.on { display: block; }
+.sug { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); min-width: 300px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.25); max-height: 320px; overflow: auto; }
+.sug li { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 8px; cursor: pointer; font-size: .94rem; line-height: 1.3; }
+.sug li small { display: block; color: var(--grey); font-size: .8rem; }
+.sug li .k { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-size: .78rem; font-weight: 800; }
+.sug li.star .k { background: var(--yellow); }
+.sug li[aria-selected="true"], .sug li:hover { background: var(--soft); }
+
+/* Étape 2 : détails */
+.st2 { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; align-items: stretch; }
+.panel { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.panel h3 { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); }
+.cnt { display: grid; gap: 10px; }
+.ct { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ct > span { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.ct > span small { display: block; color: var(--grey); font-weight: 500; font-size: .76rem; }
+.stp { display: flex; align-items: center; gap: 8px; }
+.stp button { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font: 700 1.05rem/1 var(--font); cursor: pointer; display: grid; place-items: center; color: var(--black); }
+.stp button:hover:not(:disabled) { border-color: var(--black); }
+.stp button:disabled { opacity: .35; cursor: default; }
+.stp output { min-width: 20px; text-align: center; font-weight: 800; }
+.veh { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; padding: 0; margin: 0; }
+.veh label { cursor: pointer; }
+.veh input { position: absolute; opacity: 0; pointer-events: none; }
+.veh span { display: grid; gap: 1px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); transition: border-color .2s, background .2s; }
+.veh b { font-size: .98rem; }
+.veh small { color: var(--grey); font-size: .78rem; }
+.veh em { font-style: normal; font-weight: 800; font-size: .95rem; margin-top: 3px; }
+.veh input:checked + span { border-color: var(--black); background: #FFF8E1; box-shadow: inset 0 0 0 1px var(--black); }
+.veh input:disabled + span { opacity: .4; cursor: not-allowed; }
+.veh input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.opts { display: grid; gap: 9px; }
+.opt { display: flex; align-items: center; gap: 11px; cursor: pointer; font-size: .92rem; font-weight: 500; line-height: 1.3; }
+.opt input { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--black); background: #fff; cursor: pointer; margin: 0; }
+.opt input:checked { background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat; }
+.opt b { font-weight: 700; }
+.pbox { border-radius: 12px; background: var(--black); color: #fff; padding: 18px; display: grid; gap: 10px; align-content: space-between; }
+.pbox .route-t { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.4; }
+.pbox .route-t b { color: #fff; display: block; font-size: .95rem; margin-bottom: 2px; }
+.pbox .amt { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--yellow); }
+.pbox .amt.wait { font-size: 1.1rem; color: rgba(255,255,255,.6); }
+.pbox p { font-size: .82rem; color: rgba(255,255,255,.7); }
+.pbox .btn { width: 100%; }
+.back { border: 0; background: none; font: 700 .9rem var(--font); cursor: pointer; padding: 4px 0; color: rgba(255,255,255,.7); }
+.back:hover { color: #fff; }
+.back.dk { color: var(--grey); }
+.back.dk:hover { color: var(--black); }
+
+/* Étape 3 : coordonnées */
+.st3 { display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 12px 10px; align-items: end; }
+.st3 .w2 { grid-column: span 2; }
+.st3 .side { grid-column: 4; grid-row: 1 / span 3; align-self: stretch; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--soft); border-radius: 12px; border: 0; margin: 0; }
+.seg label { cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; font-weight: 700; font-size: .88rem; color: var(--grey); text-align: center; padding: 4px 8px; line-height: 1.2; }
+.seg input:checked + span { background: #fff; color: var(--black); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.seg input:focus-visible + span { outline: 3px solid var(--yellow); }
+.alt { font-weight: 700; font-size: .88rem; color: #fff; text-align: center; }
+.done { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 8px 4px; }
+.done .ok { width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+.done .ok svg { width: 28px; height: 28px; }
+.done h3 { font-size: 1.3rem; font-weight: 800; }
+.done p { color: var(--grey); }
+.done .btn { height: 48px; }
+
+@media (max-width: 1060px) {
+  .bk-grid { grid-template-columns: 1fr 1fr 1fr; } .bk-grid .f-from, .bk-grid .f-to { grid-column: span 3; } .bk-grid .btn { grid-column: span 3; }
+  .st2 { grid-template-columns: 1fr 1fr; } .st2 .pbox { grid-column: span 2; }
+  .st3 { grid-template-columns: 1fr 1fr; } .st3 .w2 { grid-column: span 2; } .st3 .side { grid-column: span 2; grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .booking { margin-top: 28px; padding: 14px; }
+  .bk-top { flex-direction: column; align-items: stretch; }
+  .booking-tabs label { flex: 1; } .booking-tabs span { width: 100%; text-align: center; padding: 8px 6px; white-space: nowrap; }
+  .bk-steps { justify-content: space-between; gap: 6px; } .bk-steps li { font-size: .76rem; }
+  .bk-grid { grid-template-columns: 1fr 1fr; }
+  .f-dt .ic { display: none; } .f-dt input { padding-left: 12px; padding-right: 8px; }
+  .bk-grid .f-from, .bk-grid .f-to, .bk-grid .btn, .bk-grid .f-car { grid-column: span 2; }
+  .sug { min-width: 0; }
+  .st2 { grid-template-columns: 1fr; } .st2 .pbox { grid-column: auto; }
+  .st3 { grid-template-columns: 1fr; } .st3 .w2, .st3 .side { grid-column: auto; }
+  .done { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+
+/* Bulles flottantes : question + WhatsApp */
+.fab { position: fixed; z-index: 70; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; font: 700 .98rem var(--font); cursor: pointer; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(0,0,0,.4); transition: transform .2s; }
+.fab:hover { transform: translateY(-2px); }
+.fab svg { width: 22px; height: 22px; flex-shrink: 0; }
+.fab-q { left: 20px; padding: 12px 18px; background: var(--yellow); color: var(--black); }
+.fab-q svg { color: var(--black); }
+.fab-wa { right: 20px; padding: 13px 20px; background: #25D366; color: #fff; }
+.fab-wa svg { width: 24px; height: 24px; }
+@media (max-width: 760px) {
+  .fab { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .fab-q { left: 12px; padding: 11px 15px; font-size: .9rem; }
+  .fab-wa { right: 12px; width: 54px; height: 54px; padding: 0; justify-content: center; }
+  .fab-wa span { display: none; }
+  .fab-wa svg { width: 28px; height: 28px; }
+}
+.chat { position: fixed; z-index: 80; left: 20px; bottom: 20px; width: min(400px, calc(100vw - 24px)); max-height: min(620px, calc(100vh - 110px)); display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); border: 1px solid var(--line); transform-origin: bottom left; animation: pop .22s ease; }
+.chat[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } }
+.chat-h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--black); color: #fff; }
+.chat-h .av { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+.chat-h b { display: block; font-size: .98rem; }
+.chat-h small { color: rgba(255,255,255,.65); font-size: .8rem; display: flex; align-items: center; gap: 6px; }
+.chat-h small i { width: 7px; height: 7px; border-radius: 50%; background: #3DDC84; }
+.chat-h .x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #2a2a2a; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.chat-b { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--soft); }
+.msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; font-size: .93rem; line-height: 1.45; }
+.msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.me { align-self: flex-end; background: var(--black); color: #fff; border-bottom-right-radius: 4px; }
+.msg a.btn { margin-top: 10px; min-height: 40px; padding: 0 14px; font-size: .88rem; width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { border: 1.5px solid var(--black); background: #fff; border-radius: 999px; padding: 6px 12px; font: 600 .83rem var(--font); cursor: pointer; }
+.chips button:hover { background: var(--yellow); }
+.chat-f { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: #fff; }
+.chat-f input { flex: 1; min-width: 0; height: 46px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; font: 500 .95rem var(--font); }
+.chat-f input:focus { outline: none; border-color: var(--black); }
+.chat-f button { height: 46px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--yellow); font: 700 .92rem var(--font); cursor: pointer; }
+@media (max-width: 760px) { .chat { left: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); max-height: calc(100vh - 170px); } }
+
+/* Bande de confiance */
+.trust { border-bottom: 1px solid var(--line); }
+.trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust .it { display: flex; align-items: center; gap: 14px; padding: 26px 18px; }
+.trust .it + .it { border-left: 1px solid var(--line); }
+.trust .i { flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: #FFF4D1; display: grid; place-items: center; }
+.trust svg { width: 23px; height: 23px; color: var(--black); }
+.trust b { display: block; font-size: 1rem; }
+.trust small { color: var(--grey); font-size: .88rem; }
+@media (max-width: 900px) { .trust .wrap { grid-template-columns: 1fr 1fr; padding-inline: 0; } .trust .it:nth-child(3) { border-left: 0; } .trust .it:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 480px) { .trust .it { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 18px; } }
+
+/* Sections */
+section { padding: 96px 0; }
+.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 30px; margin-bottom: 44px; flex-wrap: wrap; }
+.sh h2 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin-top: 12px; max-width: 18ch; }
+.sh p { color: var(--grey); max-width: 46ch; }
+@media (max-width: 760px) { section { padding: 68px 0; } .sh { margin-bottom: 30px; } }
+
+/* Services avec photos */
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { position: relative; border-radius: var(--r); overflow: hidden; min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; isolation: isolate; text-decoration: none; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
+.card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.86) 8%, rgba(0,0,0,.25) 55%, rgba(0,0,0,0)); }
+.card:hover img { transform: scale(1.04); }
+.card .in { padding: 28px; }
+.card .lbl { display: inline-block; background: var(--yellow); color: var(--black); font-size: .78rem; font-weight: 800; padding: 5px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 14px; }
+.card h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.card p { color: rgba(255,255,255,.85); font-size: .97rem; }
+.card .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 700; font-size: .95rem; color: var(--yellow); }
+.svc-more { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.mini { display: flex; gap: 18px; align-items: flex-start; padding: 26px; border-radius: var(--r); background: var(--soft); }
+.mini .i { flex-shrink: 0; width: 52px; height: 52px; border-radius: 12px; background: var(--black); display: grid; place-items: center; }
+.mini svg { width: 24px; height: 24px; color: var(--yellow); }
+.mini h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+.mini p { color: var(--grey); font-size: .96rem; }
+@media (max-width: 960px) { .svc { grid-template-columns: 1fr; } .card { min-height: 360px; } .svc-more { grid-template-columns: 1fr; } }
+
+/* Flotte */
+.fleet-s { background: var(--soft); }
+.fleet { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.car { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.car .ph { aspect-ratio: 16 / 10; overflow: hidden; background: #ddd; }
+.car .ph img { width: 100%; height: 100%; object-fit: cover; }
+.car .body { padding: 26px 28px 28px; display: grid; gap: 16px; }
+.car .top-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.car h3 { font-size: 1.7rem; font-weight: 800; }
+.car .model { color: var(--grey); font-size: .93rem; }
+.car .price { font-size: .95rem; color: var(--grey); }
+.car .price b { font-size: 1.6rem; color: var(--black); font-weight: 800; }
+.specs { display: flex; gap: 10px; flex-wrap: wrap; }
+.specs span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-weight: 600; font-size: .92rem; }
+.specs svg { width: 18px; height: 18px; }
+.car .btn { justify-self: start; }
+@media (max-width: 860px) { .fleet { grid-template-columns: 1fr; } }
+
+/* Pourquoi nous */
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.why .ph { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 4.2; }
+.why .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.why .badge { position: absolute; left: 20px; bottom: 20px; background: var(--yellow); color: var(--black); border-radius: 12px; padding: 16px 20px; max-width: 250px; }
+.why .badge b { display: block; font-size: 2.2rem; line-height: 1; font-weight: 800; }
+.why .badge span { font-size: .9rem; font-weight: 600; }
+.why h2 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin: 12px 0 18px; }
+.why .lead { color: var(--grey); margin-bottom: 26px; }
+.list { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 18px; }
+.list li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; }
+.list .ck { width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+.list .ck svg { width: 16px; height: 16px; }
+.list b { display: block; font-size: 1.05rem; }
+.list span { color: var(--grey); font-size: .96rem; }
+@media (max-width: 900px) { .why { grid-template-columns: 1fr; gap: 36px; } .why .ph { aspect-ratio: 4 / 3; } }
+
+/* Étapes */
+.steps-s { background: var(--black); color: #fff; }
+.steps-s .eyebrow { color: rgba(255,255,255,.65); }
+.steps-s .sh p { color: rgba(255,255,255,.7); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.step { padding: 30px; border-radius: var(--r); background: #1C1C1C; border: 1px solid #2A2A2A; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--yellow); color: var(--black); font-weight: 800; font-size: 1.3rem; margin-bottom: 22px; }
+.step h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+.step p { color: rgba(255,255,255,.72); font-size: .97rem; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+/* Tarifs */
+.rates { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.rate { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; padding: 22px 26px; }
+.rate + .rate { border-top: 1px solid var(--line); }
+.rate h3 { font-size: 1.15rem; font-weight: 800; }
+.rate p { color: var(--grey); font-size: .93rem; }
+.rate .amt { text-align: right; font-size: .85rem; color: var(--grey); white-space: nowrap; }
+.rate .amt b { display: block; font-size: 1.6rem; color: var(--black); font-weight: 800; line-height: 1.1; }
+.rate .btn { min-height: 44px; padding: 0 18px; font-size: .92rem; }
+.rate.hot { background: #FFF8E1; }
+.rates-note { margin-top: 16px; font-size: .9rem; color: var(--grey); }
+@media (max-width: 640px) { .rate { grid-template-columns: 1fr auto; padding: 20px; } .rate .btn { grid-column: span 2; width: 100%; } }
+
+/* FAQ */
+.faq-s { background: var(--soft); }
+.faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
+.faq h2 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin: 12px 0 16px; }
+.faq aside p { color: var(--grey); margin-bottom: 24px; }
+.qa { display: grid; gap: 12px; align-content: start; }
+details { background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 22px; position: relative; font-weight: 700; font-size: 1.05rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-size: 1.3rem; font-weight: 600; line-height: 1; }
+details[open] summary::after { content: "−"; background: var(--yellow); }
+details p { padding: 0 22px 20px; color: var(--grey); }
+@media (max-width: 860px) { .faq { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Bandeau d'appel */
+.call { padding: 96px 0 0; }
+.call .box { position: relative; overflow: hidden; border-radius: 18px; background: var(--yellow); display: grid; grid-template-columns: 1.1fr .9fr; align-items: stretch; }
+.call .txt { padding: 56px 50px; }
+.call h2 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; color: var(--black); }
+.call p { margin: 12px 0 22px; font-weight: 500; color: #3a3000; font-size: 1.05rem; }
+.call .num { display: inline-block; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; color: var(--black); text-decoration: none; margin-bottom: 22px; letter-spacing: -0.01em; }
+.call .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+.call .ph { position: relative; min-height: 300px; }
+.call .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.checker { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--black) 0 12px, var(--yellow) 12px 24px); }
+@media (max-width: 860px) { .call { padding-top: 68px; } .call .box { grid-template-columns: 1fr; } .call .txt { padding: 36px 24px 42px; } .call .ph { min-height: 230px; order: -1; } }
+
+/* Pied */
+footer { background: var(--black); color: rgba(255,255,255,.72); padding: 64px 0 30px; margin-top: 96px; font-size: .94rem; }
+footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; }
+footer img { height: 40px; width: auto; margin-bottom: 16px; }
+footer h4 { margin: 0 0 14px; color: #fff; font-size: .95rem; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--yellow); }
+.legal { border-top: 1px solid #2a2a2a; margin-top: 44px; padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.5); }
+@media (max-width: 860px) { footer .grid { grid-template-columns: 1fr 1fr; } footer .grid > div:first-child { grid-column: span 2; } footer { padding-bottom: 100px; margin-top: 68px; } }
+
+/* Barre mobile */
+.dock { display: none; position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(0,0,0,.08); grid-template-columns: 1fr 1fr; gap: 10px; }
+.dock .btn { min-height: 48px; padding: 0 10px; }
+@media (max-width: 760px) { .dock { display: grid; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="UBTAXI, accueil"><img src="assets/logo.svg" alt="UBTAXI" width="133" height="40"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#flotte">Véhicules</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#etapes">Comment réserver</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn btn-k" href="#" data-tel aria-label="Appeler UBTAXI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span data-phone-label>Appeler</span>
+      </a>
+      <a class="btn btn-y" href="#reserver">Réserver</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <span class="tag"><i></i><span>Chauffeurs disponibles 24 h/24 · <span data-city></span></span></span>
+    <h1>Votre chauffeur privé, <span>à l'heure.</span></h1>
+    <p class="sub">Aéroports, gares, rendez-vous d'affaires ou soirées : un chauffeur professionnel vous attend, avec un prix fixe annoncé avant le départ.</p>
+    <div class="stars">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Prix fixe, sans surprise</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Suivi de vol inclus</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Paiement CB à bord</span>
+    </div>
+
+    <div class="booking" id="reserver">
+      <div class="bk-top">
+        <div class="booking-tabs" role="radiogroup" aria-label="Type de course">
+          <label><input type="radio" name="kind" value="Transfert" checked><span>Transfert</span></label>
+          <label data-mad><input type="radio" name="kind" value="Mise à disposition"><span>Mise à disposition</span></label>
+        </div>
+        <ol class="bk-steps" aria-label="Étapes de la réservation"><li class="on" data-s="1">Trajet</li><li data-s="2">Détails et prix</li><li data-s="3">Coordonnées</li></ol>
+      </div>
+
+      <!-- Étape 1 : trajet -->
+      <form id="bk1" novalidate autocomplete="off">
+        <div class="bk-grid">
+          <div class="f ic-l f-from"><label for="from">Départ</label><span class="ic dot" aria-hidden="true"></span>
+            <input id="from" placeholder="Adresse, gare…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list">
+            <ul class="sug" id="from-list" role="listbox" hidden></ul></div>
+          <div class="f ic-l f-to"><label for="to">Destination</label><svg class="ic pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <input id="to" placeholder="Adresse, aéroport…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list">
+            <ul class="sug" id="to-list" role="listbox" hidden></ul></div>
+          <div class="f ic-l f-dt"><label for="date">Date</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="date" type="date"></div>
+          <div class="f ic-l f-dt"><label for="time">Heure</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input id="time" type="time" step="300"></div>
+          <div class="f ic-l f-car"><label for="car">Véhicule</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+            <select id="car"><option value="berline">Berline</option><option value="van">Van</option></select></div>
+          <button class="btn btn-y" type="submit">Obtenir mon prix
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="err" id="err1" role="alert"></p>
+        <div class="bk-foot">
+          <div class="quick" data-quick><small>Lieux fréquents :</small></div>
+          <span><b>Prix immédiat</b>, sans engagement.</span>
+        </div>
+      </form>
+
+      <!-- Étape 2 : détails et prix -->
+      <form id="bk2" novalidate hidden>
+        <div class="st2">
+          <div class="panel">
+            <h3>Passagers et bagages</h3>
+            <div class="cnt">
+              <div class="ct"><span>Adultes</span><div class="stp" data-c="adults" data-min="1" data-max="7"><button type="button" aria-label="Moins d'adultes">−</button><output>1</output><button type="button" aria-label="Plus d'adultes">+</button></div></div>
+              <div class="ct"><span>Enfants</span><div class="stp" data-c="kids" data-min="0" data-max="6"><button type="button" aria-label="Moins d'enfants">−</button><output>0</output><button type="button" aria-label="Plus d'enfants">+</button></div></div>
+              <div class="ct"><span>Bagages</span><div class="stp" data-c="bags" data-min="0" data-max="8"><button type="button" aria-label="Moins de bagages">−</button><output>1</output><button type="button" aria-label="Plus de bagages">+</button></div></div>
+              <div class="ct"><span>Sièges bébé<small>offerts</small></span><div class="stp" data-c="babies" data-min="0" data-max="3"><button type="button" aria-label="Moins de sièges bébé">−</button><output>0</output><button type="button" aria-label="Plus de sièges bébé">+</button></div></div>
+              <div class="ct" id="hours" hidden><span>Durée<small>2 h minimum</small></span><div class="stp" data-c="hours" data-min="2" data-max="12"><button type="button" aria-label="Moins d'heures">−</button><output>2</output><button type="button" aria-label="Plus d'heures">+</button></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Véhicule et options</h3>
+            <fieldset class="veh" aria-label="Véhicule">
+              <label><input type="radio" name="veh" value="berline" checked><span><b>Berline</b><small>jusqu'à 4 pers.</small><em data-vp="berline"></em></span></label>
+              <label><input type="radio" name="veh" value="van"><span><b>Van</b><small>jusqu'à 7 pers.</small><em data-vp="van"></em></span></label>
+            </fieldset>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="o-sign"><span>Accueil avec pancarte <b data-sign-price></b></span></label>
+              <label class="opt" id="opt-return"><input type="checkbox" id="o-return"><span>Aller-retour : je réserve aussi le retour</span></label>
+            </div>
+          </div>
+          <div class="pbox" aria-live="polite">
+            <button type="button" class="back" data-to="1">← Modifier le trajet</button>
+            <div class="route-t" id="route-t"></div>
+            <div><div class="amt wait" id="price">—</div><p id="pnote"></p></div>
+            <button class="btn btn-y" type="submit">Continuer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Étape 3 : coordonnées -->
+      <form id="bk3" novalidate hidden>
+        <div class="st3">
+          <div class="f"><label for="name">Nom et prénom</label><input id="name" autocomplete="name"></div>
+          <div class="f"><label for="phone">Téléphone</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="f"><label for="email">E-mail <small style="text-transform:none;font-weight:500">(facultatif)</small></label><input id="email" type="email" autocomplete="email"></div>
+          <div class="pbox side">
+            <button type="button" class="back" data-to="2">← Retour</button>
+            <div><div class="amt" id="r-price"></div><p id="r-route"></p></div>
+            <button class="btn btn-y" type="submit">Envoyer ma réservation</button>
+            <a class="alt" href="#" id="send-sms">Ou envoyer par SMS</a>
+          </div>
+          <div class="f"><label for="flight">N° de vol / train <small style="text-transform:none;font-weight:500">(facultatif)</small></label><input id="flight" placeholder="Ex. AF1234"></div>
+          <div class="f w2"><label for="notes">Précisions pour le chauffeur <small style="text-transform:none;font-weight:500">(facultatif)</small></label><textarea id="notes" placeholder="Code d'entrée, poussette, animal…"></textarea></div>
+          <div class="w2" style="display:grid;gap:6px"><span class="lbl2">Paiement</span>
+            <fieldset class="seg" aria-label="Paiement">
+              <label><input type="radio" name="pay" value="À bord (carte ou espèces)" checked><span>À bord (carte ou espèces)</span></label>
+              <label><input type="radio" name="pay" value="En ligne à l'avance (lien sécurisé)"><span>En ligne à l'avance</span></label>
+            </fieldset></div>
+          <p class="err" id="err2" role="alert" style="grid-column:1/-1"></p>
+        </div>
+      </form>
+
+      <!-- Confirmation -->
+      <div class="done" id="bk4" hidden>
+        <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><h3 id="done-t">Demande prête !</h3><p id="done-p">Votre réservation s'est ouverte dans WhatsApp : appuyez sur « Envoyer ». Le chauffeur vous confirme la course et le prix en quelques minutes.</p></div>
+        <button type="button" class="btn btn-k" id="again">Nouvelle réservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="it"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></span><p><b>Prix fixe</b><small>Annoncé avant le départ</small></p></div>
+    <div class="it"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p><b>24 h/24, 7 j/7</b><small>Nuits et jours fériés</small></p></div>
+    <div class="it"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p><b>Chauffeur pro</b><small>Carte VTC et assurance</small></p></div>
+    <div class="it"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><p><b>Carte ou espèces</b><small>Facture envoyée par e-mail</small></p></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Nos services</span><h2>Un chauffeur pour chaque trajet</h2></div>
+      <p>Réservez à l'avance ou pour tout de suite. Seul, en famille ou en équipe, on s'adapte à votre programme.</p>
+    </div>
+    <div class="svc">
+      <a class="card" href="#reserver">
+        <img src="assets/img/aeroport.webp" alt="Voyageuse avec sa valise devant un terminal d'aéroport" loading="lazy" width="1200" height="800">
+        <div class="in"><span class="lbl">Le plus demandé</span><h3>Aéroports et gares</h3><p>Suivi de votre vol, accueil avec pancarte à votre nom et aide pour les bagages.</p><span class="more">Réserver un transfert →</span></div>
+      </a>
+      <a class="card" href="#reserver">
+        <img src="assets/img/affaires.webp" alt="Homme d'affaires travaillant à l'arrière d'une berline" loading="lazy" width="1200" height="800">
+        <div class="in"><span class="lbl">Entreprises</span><h3>Trajets professionnels</h3><p>Rendez-vous, séminaires, clients à accueillir. Facture mensuelle possible.</p><span class="more">Demander un devis →</span></div>
+      </a>
+      <a class="card" href="#reserver">
+        <img src="assets/img/nuit.webp" alt="Rue de la ville la nuit avec des voitures" loading="lazy" width="1200" height="800">
+        <div class="in"><span class="lbl">Soirées</span><h3>Événements et sorties</h3><p>Mariage, concert, dîner : arrivez ensemble et rentrez sans prendre le volant.</p><span class="more">Réserver ma soirée →</span></div>
+      </a>
+    </div>
+    <div class="svc-more">
+      <div class="mini"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div><h3>Longue distance</h3><p>Une autre ville, la mer, la montagne : un prix fixe convenu avant de partir, des pauses quand vous voulez.</p></div></div>
+      <div class="mini" data-mad><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Mise à disposition</h3><p>Le chauffeur reste avec vous pour plusieurs arrêts dans la journée. Facturation à l'heure.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="fleet-s" id="flotte">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Nos véhicules</span><h2>Confortables, propres et climatisés</h2></div>
+      <p>Des véhicules récents, entretenus et nettoyés chaque jour. Eau, chargeurs et siège enfant sur demande.</p>
+    </div>
+    <div class="fleet">
+      <article class="car">
+        <div class="ph"><img src="assets/img/berline.webp" alt="Berline noire, portières ouvertes" loading="lazy" width="1200" height="797"></div>
+        <div class="body">
+          <div class="top-line"><div><h3>Berline</h3><span class="model">Mercedes Classe E ou équivalent</span></div><span class="price">dès <b data-price="ville">25 €</b></span></div>
+          <div class="specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>4 passagers</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>3 valises</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi-Fi</span>
+          </div>
+          <a class="btn btn-k" href="#reserver" data-pick="berline">Choisir la berline</a>
+        </div>
+      </article>
+      <article class="car">
+        <div class="ph"><img src="assets/img/van.webp" alt="Van noir, porte latérale ouverte" loading="lazy" width="1200" height="800"></div>
+        <div class="body">
+          <div class="top-line"><div><h3>Van</h3><span class="model">Mercedes Classe V ou équivalent</span></div><span class="price">dès <b data-price="van">45 €</b></span></div>
+          <div class="specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>7 passagers</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>7 valises</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi-Fi</span>
+          </div>
+          <a class="btn btn-k" href="#reserver" data-pick="van">Choisir le van</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why">
+    <div class="ph">
+      <img src="assets/img/chauffeur-portiere.webp" alt="Client sortant d'une berline noire" loading="lazy" width="1200" height="800">
+      <div class="badge"><b>10 min</b><span>Le chauffeur est sur place avant l'heure prévue.</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Pourquoi UBTAXI</span>
+      <h2>Le confort d'un chauffeur privé, au prix juste</h2>
+      <p class="lead">Pas d'application à installer et pas de prix qui grimpe aux heures de pointe : vous parlez directement à votre chauffeur.</p>
+      <ul class="list">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Un prix fixe, péages compris</b><span>Le montant annoncé est celui que vous payez, même dans les bouchons.</span></div></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Attente offerte à l'aéroport</b><span>Votre vol est suivi : en cas de retard, le chauffeur s'adapte sans frais.</span></div></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Un interlocuteur joignable</b><span>Une vraie personne répond au téléphone, de jour comme de nuit.</span></div></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Sièges enfant gratuits</b><span>Siège bébé ou rehausseur, il suffit de le demander à la réservation.</span></div></li>
+      </ul>
+      <a class="btn btn-y" href="#reserver">Réserver mon chauffeur</a>
+    </div>
+  </div>
+</section>
+
+<section class="steps-s" id="etapes">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Comment réserver</span><h2>Trois étapes, c'est tout</h2></div>
+      <p>Réservez en ligne, par WhatsApp ou par téléphone. La veille, vous recevez le nom de votre chauffeur et la plaque du véhicule.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Indiquez votre trajet</h3><p>Départ, destination, date et heure. Trente secondes suffisent.</p></div>
+      <div class="step"><h3>Recevez votre prix</h3><p>On vous répond en quelques minutes avec un prix fixe. Vous confirmez, c'est réservé.</p></div>
+      <div class="step"><h3>Montez à bord</h3><p>Votre chauffeur vous attend à l'heure. Vous payez par carte ou en espèces à l'arrivée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Tarifs</span><h2>Des prix clairs, annoncés à l'avance</h2></div>
+      <p>Prix TTC, identiques en berline et en van. Le prix exact de votre trajet vous est confirmé avant la réservation.</p>
+    </div>
+    <div class="rates">
+      <div class="rate"><div><h3>Course dans Paris</h3><p>Départ et arrivée dans Paris, prix fixe</p></div><div class="amt">prix unique<b data-price="ville">25 €</b></div><a class="btn btn-o" href="#reserver">Réserver</a></div>
+      <div class="rate hot"><div><h3>Transfert aéroport</h3><p>Suivi du vol, accueil pancarte, bagages inclus</p></div><div class="amt">à partir de<b data-price="aeroport">55 €</b></div><a class="btn btn-k" href="#reserver">Réserver</a></div>
+      <div class="rate"><div><h3>Transfert gare</h3><p>Gares parisiennes, accueil sur le quai ou au parvis</p></div><div class="amt">depuis Paris<b data-price="gare">35 €</b></div><a class="btn btn-o" href="#reserver">Réserver</a></div>
+      <div class="rate" data-mad><div><h3>Mise à disposition</h3><p>Chauffeur dédié, arrêts illimités, minimum 2 h</p></div><div class="amt">à partir de<b data-price="heure">45 €/h</b></div><a class="btn btn-o" href="#reserver">Réserver</a></div>
+    </div>
+    <p class="rates-note">Même prix en berline et en van. Siège enfant et attente à l'aéroport offerts.</p>
+  </div>
+</section>
+
+<section class="faq-s" id="faq">
+  <div class="wrap faq">
+    <aside>
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Vous avez une question ?</h2>
+      <p>Le plus simple est de nous écrire sur WhatsApp. On vous répond en quelques minutes, à toute heure.</p>
+      <a class="btn btn-k" href="#" data-wa>Nous écrire sur WhatsApp</a>
+    </aside>
+    <div class="qa">
+      <details open><summary>Combien de temps à l'avance faut-il réserver ?</summary><p>Idéalement la veille, surtout pour un départ très tôt vers l'aéroport. Pour une course immédiate, appelez-nous : si un chauffeur est disponible, il part tout de suite.</p></details>
+      <details><summary>Que se passe-t-il si mon vol a du retard ?</summary><p>Rien de votre côté. Le chauffeur suit votre vol en temps réel et adapte son heure d'arrivée. L'attente liée au retard n'est pas facturée.</p></details>
+      <details><summary>Comment puis-je payer ?</summary><p>Par carte bancaire (sans contact accepté) ou en espèces. Une facture vous est envoyée par e-mail après la course.</p></details>
+      <details><summary>Fournissez-vous des sièges enfant ?</summary><p>Oui, siège bébé et rehausseur sont fournis gratuitement. Précisez l'âge de l'enfant au moment de la réservation.</p></details>
+      <details><summary>Puis-je annuler ma course ?</summary><p>Oui, l'annulation est gratuite jusqu'à 24 h avant la prise en charge, par message ou par téléphone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="call">
+  <div class="wrap">
+    <div class="box">
+      <div class="txt">
+        <h2>Besoin d'un chauffeur ?</h2>
+        <p>Appelez-nous, on s'occupe de tout. Disponible 24 h/24, 7 j/7.</p>
+        <a class="num" href="#" data-tel data-phone-label>06 99 58 77 35</a>
+        <div class="acts">
+          <a class="btn btn-k" href="#" data-tel>Appeler maintenant</a>
+          <a class="btn btn-o" href="#" data-wa>WhatsApp</a>
+        </div>
+      </div>
+      <div class="ph"><img src="assets/img/arrivee.webp" alt="Client devant une berline noire, portière ouverte" loading="lazy" width="1200" height="801"><span class="checker" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <img src="assets/logo-dark.svg" alt="UBTAXI" width="133" height="40">
+        <p>Chauffeur privé VTC · <span data-city></span>.<br>Réservation 24 h/24, 7 j/7.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Aéroports et gares</a></li><li><a href="#services">Trajets professionnels</a></li><li><a href="#services">Événements</a></li><li><a href="#services">Longue distance</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" data-tel data-phone-label>Téléphone</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="#" data-mail data-mail-label>E-mail</a></li></ul></div>
+      <div><h4>Informations</h4><ul><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span data-year></span> UBTAXI · Registre VTC n° <span data-evtc></span></span><span data-siret-label></span></div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-o" href="#" data-tel>Appeler</a>
+  <a class="btn btn-y" href="#reserver">Réserver</a>
+</div>
+
+<button class="fab fab-q" id="fab-q" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5v.01"/></svg>Une question ?</button>
+<a class="fab fab-wa" href="#" data-wa-book aria-label="Réserver sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4 11.8 11.8 0 0 0 8.3-20.1z"/></svg><span>Réserver sur WhatsApp</span></a>
+
+<section class="chat" id="chat" role="dialog" aria-label="Questions fréquentes" hidden style="padding:0">
+  <div class="chat-h">
+    <img class="av" src="assets/icon.svg" alt="">
+    <div><b>Réponses immédiates</b><small><i></i>Assistant automatique UBTAXI</small></div>
+    <button class="x" type="button" aria-label="Fermer">×</button>
+  </div>
+  <div class="chat-b" id="chat-b" aria-live="polite"></div>
+  <form class="chat-f" id="chat-f"><input id="chat-in" placeholder="Écrivez votre question…" aria-label="Votre question" autocomplete="off"><button type="submit">Envoyer</button></form>
+</section>
+
+<script>
+/* ======== À REMPLIR : coordonnées et tarifs de l'entreprise ======== */
+const CONFIG = {
+  phone: "+33699587735",            // numéro au format international, sans espaces
+  phoneLabel: "06 99 58 77 35",     // numéro tel qu'il s'affiche
+  whatsapp: "33699587735",          // même numéro, sans le +
+  email: "contact@ubtaxi.fr",
+  city: "Paris & Île-de-France",    // zone desservie
+  center: { lat: 48.8566, lon: 2.3522, radiusKm: 80 }, // centre de la zone : les adresses proches sont proposées en premier
+  evtc: "EVTC000000000",            // numéro d'inscription au registre VTC
+  siret: "",                         // SIRET (vide = masqué)
+  formEndpoint: "",                 // facultatif : adresse Formspree/Web3Forms pour recevoir les réservations par e-mail
+  miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
+  pricing: {
+    perKm: 3,          // prix au kilomètre (berline et van)
+    booking: 10,       // frais de réservation en ligne : ajoutés au total, jamais affichés à part
+    paris: 50,         // départ ET arrivée dans Paris : prix fixe, sans frais de réservation
+    hour: { berline: 45, van: 60 },   // mise à disposition, prix de l'heure
+    sign: 15,          // accueil pancarte
+    exemples: { orly: 18, cdg: 30, beauvais: 85 }   // km depuis le centre de Paris, pour les prix « à partir de » affichés
+  }
+};
+/* ================================================================== */
+
+const PLACES = [
+  { id: "cdg", name: "Aéroport Paris-Charles de Gaulle (CDG)", sub: "Roissy-en-France", lat: 49.0097, lon: 2.5479, zone: "cdg", k: "✈", quick: "CDG" },
+  { id: "orly", name: "Aéroport Paris-Orly (ORY)", sub: "Orly", lat: 48.7262, lon: 2.3652, zone: "orly", k: "✈", quick: "Orly" },
+  { id: "bva", name: "Aéroport de Beauvais-Tillé (BVA)", sub: "Tillé", lat: 49.4544, lon: 2.1128, zone: "beauvais", k: "✈" },
+  { id: "lbg", name: "Aéroport du Bourget", sub: "Le Bourget", lat: 48.9694, lon: 2.4414, zone: null, k: "✈" },
+  { id: "gdl", name: "Gare de Lyon", sub: "Paris 12e", lat: 48.8443, lon: 2.3735, zone: "paris", k: "🚆", quick: "Gare de Lyon" },
+  { id: "gdn", name: "Gare du Nord", sub: "Paris 10e", lat: 48.8809, lon: 2.3553, zone: "paris", k: "🚆", quick: "Gare du Nord" },
+  { id: "gde", name: "Gare de l'Est", sub: "Paris 10e", lat: 48.8768, lon: 2.3592, zone: "paris", k: "🚆" },
+  { id: "mtp", name: "Gare Montparnasse", sub: "Paris 15e", lat: 48.8412, lon: 2.3203, zone: "paris", k: "🚆" },
+  { id: "stl", name: "Gare Saint-Lazare", sub: "Paris 8e", lat: 48.8763, lon: 2.3253, zone: "paris", k: "🚆" },
+  { id: "aus", name: "Gare d'Austerlitz", sub: "Paris 13e", lat: 48.8420, lon: 2.3656, zone: "paris", k: "🚆" },
+  { id: "bercy", name: "Gare de Bercy", sub: "Paris 12e", lat: 48.8392, lon: 2.3826, zone: "paris", k: "🚆" },
+  { id: "mlv", name: "Gare Marne-la-Vallée – Chessy", sub: "Chessy", lat: 48.8706, lon: 2.7826, zone: "disney", k: "🚆" },
+  { id: "massy", name: "Gare de Massy TGV", sub: "Massy", lat: 48.7254, lon: 2.2606, zone: null, k: "🚆" },
+  { id: "disney", name: "Disneyland Paris", sub: "Chessy", lat: 48.8722, lon: 2.7758, zone: "disney", k: "★", quick: "Disneyland" }
+];
+
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const wa = t => "https://wa.me/" + CONFIG.whatsapp + (t ? "?text=" + encodeURIComponent(t) : "");
+  const eur = n => Math.round(n) + " €";
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ");
+
+  /* Coordonnées dans la page */
+  $$("[data-tel]").forEach(a => a.href = "tel:" + CONFIG.phone);
+  $$("[data-phone-label]").forEach(el => el.textContent = CONFIG.phoneLabel);
+  $$("[data-wa]").forEach(a => { a.href = wa("Bonjour UBTAXI, "); a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-wa-book]").forEach(a => { a.href = wa("Bonjour UBTAXI, je souhaite réserver une course : "); a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
+  $$("[data-mail-label]").forEach(el => el.textContent = CONFIG.email);
+  $$("[data-city]").forEach(el => el.textContent = CONFIG.city);
+  $$("[data-evtc]").forEach(el => el.textContent = CONFIG.evtc);
+  $$("[data-siret-label]").forEach(el => el.textContent = CONFIG.siret ? "SIRET " + CONFIG.siret : "");
+  $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+  const PX = CONFIG.pricing, total = k => Math.round(PX.perKm * k) + PX.booking;
+  const shown = { ville: PX.paris + " €", gare: PX.paris + " €", van: PX.paris + " €", aeroport: total(PX.exemples.orly) + " €", heure: PX.hour.berline + " €/h" };
+  $$("[data-price]").forEach(el => { const v = shown[el.dataset.price]; if (v) el.textContent = v; });
+  if (!CONFIG.miseADisposition) { $$("[data-mad]").forEach(el => el.remove()); $(".booking-tabs").style.visibility = "hidden"; }
+  $$("[data-sign-price]").forEach(el => el.textContent = "(+" + CONFIG.pricing.sign + " €)");
+
+  /* ---------- Réservation en 3 étapes ---------- */
+  const P = CONFIG.pricing;
+  const st = { adults: 1, kids: 0, bags: 1, babies: 0, hours: 2 };
+  const F = [null, $("#bk1"), $("#bk2"), $("#bk3"), $("#bk4")];
+  const from = $("#from"), to = $("#to"), date = $("#date"), time = $("#time"), carSel = $("#car");
+  const pad = n => String(n).padStart(2, "0");
+  const soon = new Date(Date.now() + 90 * 60000); soon.setMinutes(Math.ceil(soon.getMinutes() / 5) * 5);
+  const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  date.min = ymd(new Date()); date.value = ymd(soon); time.value = pad(soon.getHours()) + ":" + pad(soon.getMinutes());
+
+  const veh = () => $("input[name=veh]:checked").value;
+  const hourly = () => $("input[name=kind]:checked").value !== "Transfert";
+  const label = v => v === "van" ? "Van" : "Berline";
+  const setVeh = v => { const r = $(`input[name=veh][value=${v}]`); if (r.disabled) return; r.checked = true; carSel.value = v; };
+
+  // Compteurs
+  $$(".stp").forEach(s => {
+    const k = s.dataset.c, min = +s.dataset.min, max = +s.dataset.max, [minus, plus] = $$("button", s), out = $("output", s);
+    const sync = () => { out.textContent = st[k]; minus.disabled = st[k] <= min; plus.disabled = st[k] >= max; };
+    minus.onclick = () => { if (st[k] > min) { st[k]--; sync(); onChange(); } };
+    plus.onclick = () => { if (st[k] < max) { st[k]++; sync(); onChange(); } };
+    sync();
+  });
+
+  // Autocomplétion d'adresses (Géoplateforme IGN, gratuite) + lieux fréquents
+  const placeToItem = p => ({ label: p.name, sub: p.sub, lat: p.lat, lon: p.lon, zone: p.zone, k: p.k, star: true });
+  const zoneOf = props => (props.postcode || "").startsWith("75") ? "paris" : null;
+  function pick(input, it) {
+    input.value = it.label;
+    Object.assign(input.dataset, { lat: it.lat, lon: it.lon, zone: it.zone || "" });
+    input.closest(".f").classList.remove("bad");
+    closeList(input);
+  }
+  function closeList(input) { const ul = $("#" + input.id + "-list"); ul.hidden = true; input.setAttribute("aria-expanded", "false"); }
+  async function search(q) {
+    const nq = norm(q);
+    const local = PLACES.filter(p => norm(p.name + " " + p.sub + " " + (p.quick || "")).includes(nq)).slice(0, 4).map(placeToItem);
+    let remote = [];
+    if (q.trim().length >= 3) {
+      try {
+        const c = CONFIG.center;
+        const r = await fetch(`https://data.geopf.fr/geocodage/search?autocomplete=1&limit=10&lat=${c.lat}&lon=${c.lon}&q=` + encodeURIComponent(q));
+        const j = await r.json();
+        remote = j.features.map((f, i) => ({ label: f.properties.label, sub: f.properties.context, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], zone: zoneOf(f.properties), k: "⌖", i }))
+          .map(x => { const d = hav(x, c); return { ...x, far: d < 15 ? 0 : d <= c.radiusKm ? 1 : 2 }; })
+          .sort((a, b) => a.far - b.far || a.i - b.i).slice(0, 5);
+      } catch (e) { /* hors ligne : lieux fréquents seulement */ }
+    }
+    return local.concat(remote).slice(0, 7);
+  }
+  const quick = $("[data-quick]");
+  PLACES.filter(p => p.quick).forEach(p => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = p.k + " " + p.quick;
+    b.onclick = () => pick(!from.value.trim() ? from : to, placeToItem(p));
+    quick.append(b);
+  });
+  [from, to].forEach(input => {
+    const ul = $("#" + input.id + "-list");
+    let timer, items = [], idx = -1;
+    const render = () => {
+      ul.innerHTML = "";
+      items.forEach((it, i) => {
+        const li = document.createElement("li"); li.setAttribute("role", "option"); li.id = input.id + "-o" + i;
+        li.setAttribute("aria-selected", String(i === idx)); if (it.star) li.className = "star";
+        const k = document.createElement("span"); k.className = "k"; k.textContent = it.k;
+        const t = document.createElement("span"); t.textContent = it.label;
+        const sm = document.createElement("small"); sm.textContent = it.sub || ""; t.append(sm);
+        li.append(k, t);
+        li.onmousedown = e => { e.preventDefault(); pick(input, it); };
+        ul.append(li);
+      });
+      ul.hidden = !items.length; input.setAttribute("aria-expanded", String(!!items.length));
+      if (idx >= 0) input.setAttribute("aria-activedescendant", input.id + "-o" + idx); else input.removeAttribute("aria-activedescendant");
+    };
+    input.addEventListener("input", () => {
+      delete input.dataset.lat; delete input.dataset.lon; input.dataset.zone = "";
+      clearTimeout(timer); const q = input.value;
+      if (q.trim().length < 2) { items = []; render(); return; }
+      timer = setTimeout(async () => { const r = await search(q); if (input.value === q) { items = r; idx = -1; render(); } }, 220);
+    });
+    input.addEventListener("focus", () => { if (!input.value) { items = PLACES.filter(p => p.quick).map(placeToItem); idx = -1; render(); } });
+    input.addEventListener("keydown", e => {
+      if (ul.hidden) return;
+      if (e.key === "ArrowDown") { idx = Math.min(idx + 1, items.length - 1); render(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { idx = Math.max(idx - 1, 0); render(); e.preventDefault(); }
+      else if (e.key === "Enter" && idx >= 0) { pick(input, items[idx]); e.preventDefault(); }
+      else if (e.key === "Escape") closeList(input);
+    });
+    input.addEventListener("blur", () => setTimeout(() => closeList(input), 150));
+  });
+  async function ensureCoords(input) {
+    if (input.dataset.lat || input.value.trim().length < 3) return;
+    const r = await search(input.value);
+    if (r[0]) Object.assign(input.dataset, { lat: r[0].lat, lon: r[0].lon, zone: r[0].zone || "" });
+  }
+
+  // Distance par la route (OSRM), à défaut à vol d'oiseau × 1,35
+  const cache = {};
+  const hav = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  async function km(a, b) {
+    const key = [a.lat, a.lon, b.lat, b.lon].map(x => (+x).toFixed(4)).join(",");
+    if (cache[key]) return cache[key];
+    let d = hav(a, b) * 1.35;
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
+      const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`, { signal: ctl.signal });
+      clearTimeout(t); const j = await r.json(); if (j.routes && j.routes[0]) d = j.routes[0].distance / 1000;
+    } catch (e) {}
+    return cache[key] = d;
+  }
+  const pt = el => el.dataset.lat ? { lat: +el.dataset.lat, lon: +el.dataset.lon, zone: el.dataset.zone } : null;
+
+  let quote = null, seq = 0;
+  const showVeh = res => $$("[data-vp]").forEach(e => e.textContent = res ? eur(res[e.dataset.vp]) : "");
+  async function compute() {
+    const my = ++seq, priceEl = $("#price"), note = $("#pnote");
+    const set = (txt, n, wait) => { if (my !== seq) return; priceEl.textContent = txt; priceEl.classList.toggle("wait", !!wait); note.textContent = n; };
+    const sign = $("#o-sign").checked ? P.sign : 0, ret = (!hourly() && $("#o-return").checked) ? 2 : 1;
+    const res = {};
+    if (hourly()) {
+      ["berline", "van"].forEach(v => res[v] = st.hours * P.hour[v] + sign);
+      showVeh(res); quote = { price: res[veh()] };
+      return set(eur(quote.price), "Prix fixe · " + label(veh()) + " · " + st.hours + " h, arrêts illimités");
+    }
+    const a = pt(from), b = pt(to);
+    if (!a || !b) { showVeh(null); quote = null; return set("Sur devis", "Adresse non reconnue : le chauffeur vous envoie le prix exact.", true); }
+    set("Calcul…", "Recherche de l'itinéraire", true);
+    const inParis = a.zone === "paris" && b.zone === "paris";
+    const d = inParis ? null : await km(a, b);
+    const p = inParis ? P.paris * ret : Math.round(P.perKm * d) * ret + P.booking;
+    ["berline", "van"].forEach(v => res[v] = p + sign);
+    showVeh(res); quote = { price: res[veh()] };
+    set(eur(quote.price), (inParis ? "Prix fixe dans Paris" : "Prix fixe · " + Math.round(d) + " km") + " · " + label(veh()) + (ret === 2 ? " · aller-retour" : "") + " · confirmé avant la course");
+  }
+
+  function onChange() {
+    const pax = st.adults + st.kids + st.babies, b = $("input[name=veh][value=berline]");
+    b.disabled = pax > 4; if (pax > 4) setVeh("van");
+    carSel.value = veh();
+    $("#hours").hidden = !hourly();
+    $("#opt-return").hidden = hourly();
+    if (!F[2].hidden) compute();
+  }
+  $$("input[name=veh]").forEach(r => r.addEventListener("change", () => { carSel.value = veh(); onChange(); }));
+  carSel.addEventListener("change", () => setVeh(carSel.value));
+  $$("#o-sign, #o-return").forEach(i => i.addEventListener("change", onChange));
+  $$("input[name=kind]").forEach(r => r.addEventListener("change", () => {
+    $("label[for=to]").textContent = hourly() ? "Destination (facultatif)" : "Destination";
+    to.placeholder = hourly() ? "Premier arrêt…" : "Adresse, aéroport…";
+    onChange();
+  }));
+  $$("[data-pick]").forEach(btn => btn.addEventListener("click", () => setVeh(btn.dataset.pick)));
+
+  const whenText = () => new Date(date.value + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + " à " + time.value;
+  const routeText = () => from.value.trim() + (to.value.trim() ? " → " + to.value.trim() : "");
+  function go(n) {
+    F.forEach((el, i) => { if (el) el.hidden = i !== n; });
+    $$(".bk-steps li").forEach(li => { const s = +li.dataset.s; li.classList.toggle("on", s === n || (n === 4 && s === 3)); li.classList.toggle("ok", s < n); });
+    $("#reserver").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  $$(".back").forEach(b => b.onclick = () => go(+b.dataset.to));
+  $("#again").onclick = () => { F[3].reset(); go(1); };
+
+  F[1].addEventListener("submit", async e => {
+    e.preventDefault();
+    const miss = [];
+    if (!from.value.trim()) miss.push(from);
+    if (!hourly() && !to.value.trim()) miss.push(to);
+    if (!date.value) miss.push(date);
+    if (!time.value) miss.push(time);
+    $$(".f.bad", F[1]).forEach(x => x.classList.remove("bad"));
+    miss.forEach(x => x.closest(".f").classList.add("bad"));
+    $("#err1").textContent = miss.length ? "Indiquez le départ" + (hourly() ? "" : ", la destination") + ", la date et l'heure." : "";
+    $("#err1").classList.toggle("on", !!miss.length);
+    if (miss.length) { miss[0].focus(); return; }
+    $("#route-t").innerHTML = "";
+    const bt = document.createElement("b"); bt.textContent = routeText(); $("#route-t").append(bt, whenText());
+    go(2); compute();
+    await Promise.all([ensureCoords(from), ensureCoords(to)]); compute();
+  });
+  F[2].addEventListener("submit", e => {
+    e.preventDefault();
+    $("#r-price").textContent = quote ? eur(quote.price) : "Sur devis";
+    $("#r-route").textContent = routeText() + " · " + whenText() + " · " + label(veh());
+    go(3); setTimeout(() => $("#name").focus({ preventScroll: true }), 300);
+  });
+
+  function message() {
+    const opts = [$("#o-sign").checked && "accueil pancarte", !hourly() && $("#o-return").checked && "aller-retour"].filter(Boolean);
+    return [
+      "Bonjour UBTAXI, nouvelle réservation :",
+      "• Type : " + (hourly() ? "mise à disposition " + st.hours + " h" : "transfert"),
+      "• Départ : " + from.value.trim(),
+      to.value.trim() ? "• Destination : " + to.value.trim() : null,
+      "• Le " + whenText(),
+      "• " + label(veh()) + " · " + st.adults + " adulte(s), " + st.kids + " enfant(s), " + st.bags + " bagage(s)" + (st.babies ? ", " + st.babies + " siège(s) bébé" : ""),
+      opts.length ? "• Options : " + opts.join(", ") : null,
+      "• Prix affiché : " + (quote ? eur(quote.price) : "sur devis"),
+      "• Nom : " + $("#name").value.trim(),
+      "• Téléphone : " + $("#phone").value.trim(),
+      $("#email").value.trim() ? "• E-mail : " + $("#email").value.trim() : null,
+      $("#flight").value.trim() ? "• Vol / train : " + $("#flight").value.trim() : null,
+      $("#notes").value.trim() ? "• Précisions : " + $("#notes").value.trim() : null,
+      "• Paiement : " + $("input[name=pay]:checked").value
+    ].filter(Boolean).join("\n");
+  }
+  const valid3 = () => {
+    const bad = [];
+    if ($("#name").value.trim().length < 2) bad.push($("#name"));
+    if ($("#phone").value.replace(/\D/g, "").length < 9) bad.push($("#phone"));
+    $$(".f.bad", F[3]).forEach(x => x.classList.remove("bad"));
+    bad.forEach(x => x.closest(".f").classList.add("bad"));
+    $("#err2").textContent = bad.length ? "Indiquez votre nom et un numéro de téléphone valide." : "";
+    $("#err2").classList.toggle("on", !!bad.length);
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  };
+  F[3].addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!valid3()) return;
+    const text = message();
+    if (CONFIG.formEndpoint) {
+      try {
+        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ subject: "Réservation UBTAXI", message: text, name: $("#name").value, phone: $("#phone").value, email: $("#email").value }) });
+        if (r.ok) { $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
+      } catch (err) {}
+    }
+    window.open(wa(text), "_blank", "noopener");
+    go(4);
+  });
+  $$("#bk1 input, #bk3 input").forEach(i => i.addEventListener("input", () => { i.closest(".f")?.classList.remove("bad"); if (!$$(".f.bad", i.form).length) $$(".err", i.form).forEach(x => x.classList.remove("on")); }));
+  $("#send-sms").addEventListener("click", e => { e.preventDefault(); if (valid3()) location.href = "sms:" + CONFIG.phone + "?&body=" + encodeURIComponent(message()); });
+  onChange();
+
+  /* ---------- « Une question ? » ---------- */
+  const chat = $("#chat"), body = $("#chat-b"), fab = $("#fab-q");
+  const tot = k => Math.round(P.perKm * k) + P.booking;
+  const A = {
+    prix: () => `Course dans Paris : ${P.paris} € fixe. Depuis le centre de Paris, comptez environ ${tot(P.exemples.orly)} € pour Orly, ${tot(P.exemples.cdg)} € pour Roissy-CDG et ${tot(P.exemples.beauvais)} € pour Beauvais. Même prix en berline et en van. Pour un prix exact, remplissez le formulaire en haut de page : il s'affiche tout de suite.`,
+    immediat: () => `Oui ! Choisissez « Course immédiate » dans le formulaire, ou appelez directement le ${CONFIG.phoneLabel}. Si un chauffeur est disponible, il part tout de suite.`,
+    retard: () => "Votre vol est suivi en temps réel. En cas d'avance ou de retard, le chauffeur adapte son heure d'arrivée. L'attente due au retard n'est pas facturée.",
+    bagages: () => "La berline accueille 4 passagers et 3 valises, le van 7 passagers et 7 valises. Poussettes acceptées. Sièges bébé et rehausseurs fournis gratuitement : indiquez-les dans le formulaire.",
+    paiement: () => "Paiement à bord par carte bancaire (sans contact) ou en espèces, ou en ligne à l'avance par lien sécurisé. Une facture vous est envoyée par e-mail.",
+    pancarte: () => `Oui, le chauffeur peut vous attendre dans le hall d'arrivée avec une pancarte à votre nom (+${P.sign} €). Cochez l'option dans le formulaire.`,
+    heure: () => `Aller-retour : cochez l'option, le retour est réservé en même temps. ` + (CONFIG.miseADisposition ? `Mise à disposition : le chauffeur reste avec vous, ${P.hour.berline} €/h en berline, ${P.hour.van} €/h en van (2 h minimum).` : ""),
+    distance: () => "Oui, nous faisons les longues distances : autre ville, autre aéroport, province. Indiquez départ et destination dans le formulaire pour voir le prix fixe.",
+    annul: () => "L'annulation est gratuite jusqu'à 24 h avant la prise en charge, par message ou par téléphone.",
+    salut: () => "Bonjour ! Posez votre question ou touchez un sujet ci-dessous."
+  };
+  const TOPICS = [["Prix aéroports", "prix"], ["Course immédiate", "immediat"], ["Vol en retard", "retard"], ["Bagages & enfants", "bagages"], ["Paiement", "paiement"], ["Pancarte", "pancarte"], [CONFIG.miseADisposition ? "Aller-retour / mise à dispo" : "Aller-retour", "heure"], ["Longue distance", "distance"]];
+  const KEYS = [
+    ["retard", /retard|vol (a|en)|avion|atterri/], ["immediat", /maintenant|tout de suite|immediat|urgent|dispo(nible)? (maintenant|ce soir)|dans (l.)?heure/],
+    ["pancarte", /pancarte|panneau|hall|accueil|attend.*(arriv|terminal)/], ["paiement", /pay|paie|carte|cb|espece|cash|facture|lien/],
+    ["bagages", /bagage|valise|enfant|bebe|siege|rehausseur|poussette|place|passager|famille/], ["heure", /aller.?retour|retour|heure|disposition|attendre/],
+    ["annul", /annul|rembours/], ["distance", /distance|province|autre ville|lyon|lille|bruxelles|loin|km/],
+    ["prix", /prix|tarif|combien|cout|€|euro|cdg|roissy|orly|beauvais|aeroport|devis/], ["salut", /^(bonjour|salut|hello|bonsoir|coucou)\b/]
+  ];
+  const add = (html, who) => { const m = document.createElement("div"); m.className = "msg " + who; if (typeof html === "string") m.textContent = html; else m.append(html); body.append(m); body.scrollTop = body.scrollHeight; return m; };
+  const chips = () => { const c = document.createElement("div"); c.className = "chips"; TOPICS.forEach(([t, k]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t, k); c.append(b); }); body.append(c); body.scrollTop = body.scrollHeight; };
+  function reply(key, q) {
+    setTimeout(() => {
+      if (key) { add(A[key](), "bot"); return; }
+      const box = document.createElement("div");
+      box.append("Je n'ai pas de réponse toute faite pour cette question. Posez-la directement au chauffeur, il vous répond vite :");
+      const a = document.createElement("a"); a.className = "btn btn-k"; a.href = wa("Bonjour UBTAXI, " + q); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Poser la question sur WhatsApp";
+      box.append(document.createElement("br"), a); add(box, "bot");
+    }, 450);
+  }
+  function ask(text, key) { add(text, "me"); reply(key, text); }
+  $("#chat-f").addEventListener("submit", e => {
+    e.preventDefault(); const q = $("#chat-in").value.trim(); if (!q) return; $("#chat-in").value = "";
+    const n = norm(q), hit = KEYS.find(([, re]) => re.test(n)); ask(q, hit && hit[0]);
+  });
+  let started = false;
+  const open = v => {
+    chat.hidden = !v; fab.hidden = v; fab.setAttribute("aria-expanded", String(v));
+    if (v && !started) { started = true; add("Bonjour 👋 Je suis l'assistant automatique d'UBTAXI. Posez votre question (prix, bagages, paiement…) ou touchez un sujet :", "bot"); chips(); }
+    if (v) setTimeout(() => $("#chat-in").focus(), 50); else fab.focus();
+  };
+  fab.onclick = () => open(true);
+  $(".chat .x").onclick = () => open(false);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !chat.hidden) open(false); });
+})();
+</script>
+
+</body>
+</html>
