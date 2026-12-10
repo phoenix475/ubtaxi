@@ -100,7 +100,9 @@ p { margin: 0; }
 .bk-steps li.on::before { background: var(--yellow); color: var(--black); }
 .bk-steps li.ok::before { content: "✓"; background: var(--black); color: var(--yellow); }
 .booking [hidden] { display: none !important; }
-.bk-grid { display: grid; grid-template-columns: 1.5fr 1.5fr 1.05fr .85fr .95fr auto; gap: 10px; align-items: end; }
+.bk-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.f-car[hidden] { display: none; }
+.dt2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
 .bk-grid > * { min-width: 0; }
 .f { display: grid; gap: 5px; position: relative; min-width: 0; }
 .f > label, .lbl2 { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--grey); padding-left: 2px; }
@@ -196,7 +198,7 @@ p { margin: 0; }
 .done .btn { height: 48px; }
 
 @media (max-width: 1060px) {
-  .bk-grid { grid-template-columns: 1fr 1fr 1fr; } .bk-grid .f-from, .bk-grid .f-to { grid-column: span 3; } .bk-grid .btn { grid-column: span 3; }
+  .bk-grid { grid-template-columns: 1fr 1fr; } .bk-grid .btn { grid-column: span 2; }
   .st2 { grid-template-columns: 1fr 1fr; } .st2 .pbox { grid-column: span 2; }
   .st3 { grid-template-columns: 1fr 1fr; } .st3 .w2 { grid-column: span 2; } .st3 .side { grid-column: span 2; grid-row: auto; }
 }
@@ -445,9 +447,7 @@ footer a:hover { color: var(--yellow); }
           <div class="f ic-l f-to"><label for="to">Destination</label><svg class="ic pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             <input id="to" placeholder="Adresse, aéroport…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list">
             <ul class="sug" id="to-list" role="listbox" hidden></ul></div>
-          <div class="f ic-l f-dt"><label for="date">Date</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="date" type="date"></div>
-          <div class="f ic-l f-dt"><label for="time">Heure</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input id="time" type="time" step="300"></div>
-          <div class="f ic-l f-car"><label for="car">Véhicule</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+          <div class="f ic-l f-car" hidden><label for="car">Véhicule</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
             <select id="car"><option value="berline">Berline</option><option value="van">Van</option></select></div>
           <button class="btn btn-y" type="submit">Obtenir mon prix
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -456,7 +456,6 @@ footer a:hover { color: var(--yellow); }
         <p class="err" id="err1" role="alert"></p>
         <div class="bk-foot">
           <div class="quick" data-quick><small>Lieux fréquents :</small></div>
-          <span><b>Prix immédiat</b>, sans engagement.</span>
         </div>
       </form>
 
@@ -464,6 +463,8 @@ footer a:hover { color: var(--yellow); }
       <form id="bk2" novalidate hidden>
         <div class="st2">
           <div class="panel">
+            <h3>Date et heure</h3>
+            <div class="dt2"><div class="f ic-l f-dt"><label for="date">Date</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="date" type="date"></div>           <div class="f ic-l f-dt"><label for="time">Heure</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input id="time" type="time" step="300"></div></div>
             <h3>Passagers et bagages</h3>
             <div class="cnt">
               <div class="ct"><span>Adultes</span><div class="stp" data-c="adults" data-min="1" data-max="7"><button type="button" aria-label="Moins d'adultes">−</button><output>1</output><button type="button" aria-label="Plus d'adultes">+</button></div></div>
@@ -1003,20 +1004,23 @@ const PLACES = [
     const miss = [];
     if (!from.value.trim()) miss.push(from);
     if (!hourly() && !to.value.trim()) miss.push(to);
-    if (!date.value) miss.push(date);
-    if (!time.value) miss.push(time);
+
     $$(".f.bad", F[1]).forEach(x => x.classList.remove("bad"));
     miss.forEach(x => x.closest(".f").classList.add("bad"));
-    $("#err1").textContent = miss.length ? "Indiquez le départ" + (hourly() ? "" : ", la destination") + ", la date et l'heure." : "";
+    $("#err1").textContent = miss.length ? "Indiquez le départ" + (hourly() ? "." : " et la destination.") : "";
     $("#err1").classList.toggle("on", !!miss.length);
     if (miss.length) { miss[0].focus(); return; }
-    $("#route-t").innerHTML = "";
-    const bt = document.createElement("b"); bt.textContent = routeText(); $("#route-t").append(bt, whenText());
+    setRouteT();
     go(2); compute();
     await Promise.all([ensureCoords(from), ensureCoords(to)]); compute();
   });
+  const setRouteT = () => { $("#route-t").innerHTML = ""; const bt = document.createElement("b"); bt.textContent = routeText(); $("#route-t").append(bt, date.value && time.value ? whenText() : ""); };
+  [date, time].forEach(i => i.addEventListener("change", () => { i.closest(".f").classList.remove("bad"); setRouteT(); }));
   F[2].addEventListener("submit", e => {
     e.preventDefault();
+    const miss = [date, time].filter(i => !i.value);
+    miss.forEach(i => i.closest(".f").classList.add("bad"));
+    if (miss.length) { miss[0].focus(); return; }
     $("#r-price").textContent = quote ? eur(quote.price) : "Sur devis";
     $("#r-route").textContent = routeText() + " · " + whenText() + " · " + label(veh());
     go(3); setTimeout(() => $("#name").focus({ preventScroll: true }), 300);
