@@ -689,7 +689,7 @@ footer a:hover { color: var(--yellow); }
       <div><h4>Contact</h4><ul><li><a href="#" data-tel data-phone-label>Téléphone</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="#" data-mail data-mail-label>E-mail</a></li></ul></div>
       <div><h4>Informations</h4><ul><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
     </div>
-    <div class="legal"><span>© <span data-year></span> UBTAXI · Registre VTC n° <span data-evtc></span></span><span data-siret-label></span></div>
+    <div class="legal"><span>© <span data-year></span> UBTAXI</span><span data-siret-label></span></div>
   </div>
 </footer>
 
@@ -717,10 +717,10 @@ const CONFIG = {
   phone: "+33699587735",            // numéro au format international, sans espaces
   phoneLabel: "06 99 58 77 35",     // numéro tel qu'il s'affiche
   whatsapp: "33699587735",          // même numéro, sans le +
-  email: "contact@ubtaxi.fr",
+  email: "taxi.ub@yahoo.com",
   city: "Paris & Île-de-France",    // zone desservie
   center: { lat: 48.8566, lon: 2.3522, radiusKm: 80 }, // centre de la zone : les adresses proches sont proposées en premier
-  evtc: "EVTC000000000",            // numéro d'inscription au registre VTC
+  evtc: "",                         // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
   formEndpoint: "",
   googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à taxiub.fr ; vide = service gratuit de l'État                 // facultatif : adresse Formspree/Web3Forms pour recevoir les réservations par e-mail
