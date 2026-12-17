@@ -1048,11 +1048,13 @@ const PLACES = [
     if (!pt(from) || (!hourly() && !pt(to)) || !quote) { late = true; await Promise.all([ensureCoords(from), ensureCoords(to)]); await compute(); }
     const text = message();
     if (CONFIG.formEndpoint) {
+      const btn = $("#bk1 .bk-send"), html = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Envoi en cours…";
       try {
         const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
         const j = r.ok ? await r.json().catch(() => ({})) : {};
         if (String(j.success) === "true") { $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
-      } catch (err) {}
+      } catch (err) {} finally { btn.disabled = false; btn.innerHTML = html; }
     }
     if (late) location.href = wa(text); else window.open(wa(text), "_blank", "noopener");
     go(4);
