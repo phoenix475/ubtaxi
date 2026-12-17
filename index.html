@@ -109,11 +109,8 @@ p { margin: 0; }
 .bk-grid2 .f-hours[hidden] { display: none; }
 .bk-grid2 .f-hours > span { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); }
 .bk-grid2 .f-hours > span small { display: none; }
-.more { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; }
-.more summary { cursor: pointer; padding: 14px 56px 14px 16px; font-weight: 700; font-size: .92rem; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.more summary::-webkit-details-marker { display: none; }
-.more summary small { font-weight: 500; color: var(--grey); }
-.more-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 12px 12px; }
+.more-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.pay-note { font-size: .85rem; color: var(--grey); }
 .more-in .panel { align-content: start; }
 .send { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 14px; }
 .send .bk-send { flex: 1 1 320px; justify-content: center; font-size: 1.05rem; padding-block: 16px; }
@@ -471,9 +468,7 @@ footer a:hover { color: var(--yellow); }
           <div class="f f-name"><label for="name">Nom et prénom</label><input id="name" autocomplete="name"></div>
           <div class="f f-phone"><label for="phone">Téléphone</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
         </div>
-        <details class="more">
-          <summary>Plus d'options <small>passagers, bagages, pancarte, n° de vol, paiement…</small></summary>
-          <div class="more-in">
+        <div class="more-in">
             <div class="panel"><h3>Passagers et bagages</h3><div class="cnt">
               <div class="ct"><span>Adultes</span><div class="stp" data-c="adults" data-min="1" data-max="7"><button type="button" aria-label="Moins d'adultes">−</button><output>1</output><button type="button" aria-label="Plus d'adultes">+</button></div></div>
               <div class="ct"><span>Enfants</span><div class="stp" data-c="kids" data-min="0" data-max="6"><button type="button" aria-label="Moins d'enfants">−</button><output>0</output><button type="button" aria-label="Plus d'enfants">+</button></div></div>
@@ -487,13 +482,8 @@ footer a:hover { color: var(--yellow); }
               <label class="opt"><input type="checkbox" id="o-sign"><span>Accueil avec pancarte <b data-sign-price></b></span></label>
               <label class="opt" id="opt-return"><input type="checkbox" id="o-return"><span>Aller-retour : je réserve aussi le retour</span></label>
             </div><div class="f"><label for="email">E-mail <small style="text-transform:none;font-weight:500">(facultatif)</small></label><input id="email" type="email" autocomplete="email"></div><div class="f"><label for="flight">N° de vol / train <small style="text-transform:none;font-weight:500">(facultatif)</small></label><input id="flight" placeholder="Ex. AF1234"></div></div>
-            <div class="panel"><div class="f w2"><label for="notes">Précisions pour le chauffeur <small style="text-transform:none;font-weight:500">(facultatif)</small></label><textarea id="notes" placeholder="Code d'entrée, poussette, animal…"></textarea></div><div class="w2" style="display:grid;gap:6px"><span class="lbl2">Paiement</span>
-            <fieldset class="seg" aria-label="Paiement">
-              <label><input type="radio" name="pay" value="À bord (carte ou espèces)" checked><span>À bord (carte ou espèces)</span></label>
-              <label><input type="radio" name="pay" value="En ligne à l'avance (lien sécurisé)"><span>En ligne à l'avance</span></label>
-            </fieldset></div></div>
-          </div>
-        </details>
+            <div class="panel"><div class="f w2"><label for="notes">Précisions pour le chauffeur <small style="text-transform:none;font-weight:500">(facultatif)</small></label><textarea id="notes" placeholder="Code d'entrée, poussette, animal…"></textarea></div><p class="pay-note">Paiement à bord, par carte ou en espèces.</p></div>
+        </div>
         <p class="err" id="err1" role="alert"></p>
         <div class="send">
           <button class="btn btn-y bk-send" type="submit">Réserver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -714,8 +704,8 @@ const CONFIG = {
   center: { lat: 48.8566, lon: 2.3522, radiusKm: 80 }, // centre de la zone : les adresses proches sont proposées en premier
   evtc: "",                         // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
-  formEndpoint: "",
-  googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à ubrtaxi.com ; vide = service gratuit de l'État                 // facultatif : adresse Formspree/Web3Forms pour recevoir les réservations par e-mail
+  formEndpoint: "https://formsubmit.co/ajax/syllambaye492@gmail.com", // adresse qui reçoit les réservations (FormSubmit)
+  googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à ubrtaxi.com ; vide = service gratuit de l'État
   miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
   pricing: {
     perKm: 3,          // prix au kilomètre (berline et van)
@@ -991,7 +981,7 @@ const PLACES = [
     return [
       "Bonjour UBTAXI, nouvelle réservation :",
       "• Type : " + (hourly() ? "mise à disposition " + st.hours + " h" : "transfert"),
-      "• Départ : " + from.value.trim(),
+      "• Prise en charge : " + from.value.trim(),
       to.value.trim() ? "• Destination : " + to.value.trim() : null,
       "• Le " + whenText(),
       "• " + label(veh()) + " · " + st.adults + " adulte(s), " + st.kids + " enfant(s), " + st.bags + " bagage(s)" + (st.babies ? ", " + st.babies + " siège(s) bébé" : ""),
@@ -1002,8 +992,39 @@ const PLACES = [
       $("#email").value.trim() ? "• E-mail : " + $("#email").value.trim() : null,
       $("#flight").value.trim() ? "• Vol / train : " + $("#flight").value.trim() : null,
       $("#notes").value.trim() ? "• Précisions : " + $("#notes").value.trim() : null,
-      "• Paiement : " + $("input[name=pay]:checked").value
+      "• Paiement : à bord (carte ou espèces)"
     ].filter(Boolean).join("\n");
+  }
+  // Rapport reçu par e-mail : une ligne par information, la prise en charge en premier
+  function report() {
+    const v = id => $("#" + id).value.trim(), h = hourly(), ret = !h && $("#o-return").checked;
+    const jour = new Date(date.value + "T12:00"), a = pt(from), b = pt(to);
+    const court = jour.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) + " " + time.value;
+    const lieu = (p, el) => encodeURIComponent(p ? p.lat + "," + p.lon : el.value.trim());
+    const carte = h || !v("to") ? "https://www.google.com/maps/search/?api=1&query=" + lieu(a, from) : "https://www.google.com/maps/dir/?api=1&origin=" + lieu(a, from) + "&destination=" + lieu(b, to);
+    const R = {
+      _subject: "Réservation · " + court + " · " + v("from") + (h ? " · mise à disposition " + st.hours + " h" : " → " + v("to")) + " · " + v("name"),
+      _template: "table", _captcha: "false"
+    };
+    if (v("email")) R._replyto = v("email");
+    R["LIEU DE PRISE EN CHARGE"] = v("from");
+    R["DESTINATION"] = v("to") || "Pas de destination fixe (mise à disposition)";
+    R["DATE"] = jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    R["HEURE DE PRISE EN CHARGE"] = time.value.replace(":", " h ");
+    R["TYPE DE COURSE"] = h ? "Mise à disposition : " + st.hours + " heure(s)" : ret ? "Transfert ALLER-RETOUR (le client réserve aussi le retour)" : "Transfert, aller simple";
+    R["VÉHICULE"] = label(veh());
+    R["PASSAGERS"] = st.adults + " adulte(s), " + st.kids + " enfant(s)" + (st.babies ? ", " + st.babies + " siège(s) bébé à prévoir" : "");
+    R["BAGAGES"] = String(st.bags);
+    R["ACCUEIL AVEC PANCARTE"] = $("#o-sign").checked ? "OUI" : "Non";
+    R["N° DE VOL / TRAIN"] = v("flight") || "Non indiqué";
+    R["PRIX ANNONCÉ AU CLIENT"] = quote ? eur(quote.price) : "SUR DEVIS : adresse non reconnue, prix à donner au client";
+    R["PAIEMENT"] = "À bord (carte ou espèces)";
+    R["CLIENT"] = v("name");
+    R["TÉLÉPHONE DU CLIENT"] = v("phone");
+    R["E-MAIL DU CLIENT"] = v("email") || "Non indiqué";
+    R["PRÉCISIONS DU CLIENT"] = v("notes") || "Aucune";
+    R[h || !v("to") ? "CARTE DU LIEU DE PRISE EN CHARGE" : "ITINÉRAIRE SUR GOOGLE MAPS"] = carte;
+    return R;
   }
   const valid3 = () => {
     const bad = [];
@@ -1028,7 +1049,7 @@ const PLACES = [
     const text = message();
     if (CONFIG.formEndpoint) {
       try {
-        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Nouvelle réservation UBTAXI · " + $("#name").value, _template: "table", _captcha: "false", ...($("#email").value ? { _replyto: $("#email").value } : {}), "Nom": $("#name").value, "Téléphone": $("#phone").value, "E-mail": $("#email").value || "—", "Réservation": text }) });
+        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
         const j = r.ok ? await r.json().catch(() => ({})) : {};
         if (String(j.success) === "true") { $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
       } catch (err) {}
@@ -1048,7 +1069,7 @@ const PLACES = [
     immediat: () => `Oui ! Choisissez « Course immédiate » dans le formulaire, ou appelez directement le ${CONFIG.phoneLabel}. Si un chauffeur est disponible, il part tout de suite.`,
     retard: () => "Votre vol est suivi en temps réel. En cas d'avance ou de retard, le chauffeur adapte son heure d'arrivée. L'attente due au retard n'est pas facturée.",
     bagages: () => "La berline accueille 4 passagers et 3 valises, le van 7 passagers et 7 valises. Poussettes acceptées. Sièges bébé et rehausseurs fournis gratuitement : indiquez-les dans le formulaire.",
-    paiement: () => "Paiement à bord par carte bancaire (sans contact) ou en espèces, ou en ligne à l'avance par lien sécurisé. Une facture vous est envoyée par e-mail.",
+    paiement: () => "Paiement à bord par carte bancaire (sans contact) ou en espèces. Une facture vous est envoyée par e-mail.",
     pancarte: () => `Oui, le chauffeur peut vous attendre dans le hall d'arrivée avec une pancarte à votre nom (+${P.sign} €). Cochez l'option dans le formulaire.`,
     heure: () => `Aller-retour : cochez l'option, le retour est réservé en même temps. ` + (CONFIG.miseADisposition ? `Mise à disposition : le chauffeur reste avec vous, ${P.hour.berline} €/h en berline, ${P.hour.van} €/h en van (2 h minimum).` : ""),
     distance: () => "Oui, nous faisons les longues distances : autre ville, autre aéroport, province. Indiquez départ et destination dans le formulaire pour voir le prix fixe.",
