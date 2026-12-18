@@ -669,11 +669,71 @@ footer a:hover { color: var(--yellow); }
       </div>
       <div><h4>Services</h4><ul><li><a href="#services">Aéroports et gares</a></li><li><a href="#services">Trajets professionnels</a></li><li><a href="#services">Événements</a></li><li><a href="#services">Longue distance</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#" data-tel data-phone-label>Téléphone</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="#" data-mail data-mail-label>E-mail</a></li></ul></div>
-      <div><h4>Informations</h4><ul><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+      <div><h4>Informations</h4><ul><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><button type="button" id="ads-settings" style="color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer">Gérer les cookies</button></li></ul></div>
     </div>
     <div class="legal"><span>© <span data-year></span> UBTAXI</span><span data-siret-label></span></div>
   </div>
 </footer>
+<aside hidden id="ads-choice" aria-label="Cookies publicitaires" style="position:fixed;bottom:12px;left:3%;width:min(94%,430px);z-index:99999;background:white;color:#18212b;border:1px solid #ccd3da;padding:18px;border-radius:16px;box-shadow:0 6px 32px #0003;font:15px/1.45 system-ui;max-height:85vh;overflow:auto;box-sizing:border-box">
+<strong>Mesure des réservations</strong>
+<p style="margin:8px 0 14px;color:inherit">Acceptez-vous les cookies Google Ads pour mesurer les demandes issues de nos annonces ? Votre choix est modifiable en bas de page. <a style="color:inherit;text-decoration:underline" href="mentions-legales.html">En savoir plus</a></p>
+<div style="display:flex;gap:12px"><button type="button" id="ads-no">Refuser</button><button type="button" id="ads-yes">Accepter</button></div>
+</aside>
+<style>#ads-choice[hidden]{display:none}#ads-choice button{flex:1;background:#192934;color:white;font:inherit;border:0;border-radius:9px;padding:12px;cursor:pointer}</style>
+<script>
+(() => {
+  const key = 'ubtaxi-ads-v1', tag = 'AW-18639685344';
+  const panel = document.getElementById('ads-choice');
+  let active = false, loaded = false;
+  function enable() {
+    if (active) return;
+    if (loaded) {
+      window.gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});
+      active = true;
+      return;
+    }
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('js', new Date());
+    gtag('config', tag, {allow_ad_personalization_signals:false,allow_enhanced_conversions:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + tag;
+    document.head.appendChild(script);
+    active = true;
+  }
+  function choose(value) {
+    try { localStorage.setItem(key,JSON.stringify({value,until:Date.now()+180*86400000})); } catch {}
+    panel.hidden = true;
+    if (value === 'yes') return enable();
+    if (active) {
+      active = false;
+      window.gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.trim().split('=')[0];
+        if (/^_gcl_[a-z0-9_]+$/i.test(name)) for (const domain of ['','; Domain=ubrtaxi.com'])
+          document.cookie = name+'=; Max-Age=0; Path=/'+domain;
+      }
+    }
+  }
+  document.getElementById('ads-no').onclick = () => choose('no');
+  document.getElementById('ads-yes').onclick = () => choose('yes');
+  document.getElementById('ads-settings').onclick = () => { panel.hidden=false; document.getElementById('ads-no').focus(); };
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+  if (!(saved?.until > Date.now())) panel.hidden=false;
+  else if (saved.value==='yes') enable();
+  document.addEventListener('ubtaxi:lead', () => {
+    if (!active) return;
+    const label = ''; // Google Ads event label for action 7951351585
+    if (label) window.gtag('event','conversion',{send_to:tag+'/'+label});
+    else window.dataLayer.push({event:'ubtaxi_lead_sent'});
+  });
+})();
+</script>
 
 <div class="dock">
   <a class="btn btn-o" href="#" data-tel>Appeler</a>
@@ -1053,7 +1113,7 @@ const PLACES = [
       try {
         const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
         const j = r.ok ? await r.json().catch(() => ({})) : {};
-        if (String(j.success) === "true") { $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
+        if (String(j.success) === "true") { document.dispatchEvent(new Event("ubtaxi:lead")); $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
       } catch (err) {} finally { btn.disabled = false; btn.innerHTML = html; }
     }
     if (late) location.href = wa(text); else window.open(wa(text), "_blank", "noopener");
