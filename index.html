@@ -1096,29 +1096,40 @@ const PLACES = [
     if ($("#phone").value.replace(/\D/g, "").length < 9) bad.push($("#phone"));
     $$(".f.bad", F[1]).forEach(x => x.classList.remove("bad"));
     bad.forEach(x => x.closest(".f").classList.add("bad"));
-    $("#err1").textContent = bad.length ? "À compléter : " + bad.map(x => $(`label[for=${x.id}]`).textContent.toLowerCase()).join(", ") + "." : "";
+    // Une heure déjà passée (page restée ouverte, date oubliée après minuit) n'est pas envoyée au chauffeur
+    const past = !bad.length && new Date(date.value + "T" + time.value) < Date.now() - 5 * 60000;
+    if (past) bad.push(date, time);
+    $("#err1").textContent = past ? "Cette heure est déjà passée : vérifiez la date et l'heure." : bad.length ? "À compléter : " + bad.map(x => $(`label[for=${x.id}]`).textContent.toLowerCase()).join(", ") + "." : "";
     $("#err1").classList.toggle("on", !!bad.length);
     if (bad.length) bad[0].focus();
     return !bad.length;
   };
   F[1].addEventListener("submit", async e => {
     e.preventDefault();
-    if (!valid3()) return;
+    if (sending || !valid3()) return;
+    sending = true;
+    try { await send(); } finally { sending = false; }
+  });
+  let sending = false;
+  async function send() {
     let late = false;
     if (!pt(from) || (!hourly() && !pt(to)) || !quote) { late = true; await Promise.all([ensureCoords(from), ensureCoords(to)]); await compute(); }
     const text = message();
     if (CONFIG.formEndpoint) {
       const btn = $("#bk1 .bk-send"), html = btn.innerHTML;
       btn.disabled = true; btn.textContent = "Envoi en cours…";
+      // Au-delà de 15 s sans réponse, on abandonne l'e-mail et on passe par WhatsApp : le bouton ne reste jamais bloqué
+      const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 15000);
       try {
-        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
+        const r = await fetch(CONFIG.formEndpoint, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
         const j = r.ok ? await r.json().catch(() => ({})) : {};
         if (String(j.success) === "true") { document.dispatchEvent(new Event("ubtaxi:lead")); $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
-      } catch (err) {} finally { btn.disabled = false; btn.innerHTML = html; }
+      } catch (err) {} finally { clearTimeout(stop); btn.disabled = false; btn.innerHTML = html; }
+      late = true; // après l'attente, le navigateur bloque l'ouverture d'un nouvel onglet : on ouvre WhatsApp dans l'onglet courant
     }
     if (late) location.href = wa(text); else window.open(wa(text), "_blank", "noopener");
     go(4);
-  });
+  }
   $$("#bk1 input").forEach(i => i.addEventListener("input", () => { i.closest(".f")?.classList.remove("bad"); if (!$$(".f.bad", i.form).length) $$(".err", i.form).forEach(x => x.classList.remove("on")); }));
   $("#send-sms").addEventListener("click", e => { e.preventDefault(); if (valid3()) location.href = "sms:" + CONFIG.phone + "?&body=" + encodeURIComponent(message()); });
   onChange();
