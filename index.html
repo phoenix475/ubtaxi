@@ -449,6 +449,7 @@ footer a:hover { color: var(--yellow); }
 
       <!-- Réservation sur une seule page -->
       <form id="bk1" novalidate autocomplete="off">
+        <input hidden name="company_url" id="company-url" autocomplete="off">
         <div class="bk-grid">
           <div class="f ic-l f-from"><label for="from">Départ</label><span class="ic dot" aria-hidden="true"></span>
             <input id="from" placeholder="Adresse, gare…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list">
@@ -772,6 +773,8 @@ const CONFIG = {
   center: { lat: 48.8566, lon: 2.3522, radiusKm: 80 }, // centre de la zone : les adresses proches sont proposées en premier
   evtc: "",                         // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
+  appsScript: "", // URL /exec uniquement après déploiement
+  testMode: true,
   formEndpoint: "https://formsubmit.co/ajax/syllambaye492@gmail.com", // adresse qui reçoit les réservations (FormSubmit)
   googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à ubrtaxi.com ; vide = service gratuit de l'État
   miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
@@ -1130,6 +1133,26 @@ const PLACES = [
       if (!pt(from) || (!hourly() && !pt(to)) || !quote) {
         await Promise.all([ensureCoords(from), ensureCoords(to)]);
         await compute();
+      }
+      if (CONFIG.appsScript) {
+        const fields = report();
+        const payload = {
+          trap: $("#company-url").value,
+          when: date.value + " " + time.value.slice(0,5),
+          name: $("#name").value.trim(), phone: $("#phone").value.trim(),
+          email: $("#email").value.trim(), from: from.value.trim(), to: fields.DESTINATION,
+          details: Object.entries(fields).filter(([k]) => !k.startsWith("_")).map(([k,v])=>k+" : "+v).join(" | ")
+        };
+        stop = setTimeout(() => ctl.abort(), 45000);
+        const res = await fetch(CONFIG.appsScript, {method:"POST", credentials:"omit", signal:ctl.signal,
+          headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload)});
+        const result = await res.json();
+        if (!res.ok || result.success !== true) throw Error("Enregistrement non confirmé");
+        if (!CONFIG.testMode && !result.duplicate) document.dispatchEvent(new Event("ubtaxi:lead"));
+        $("#done-t").textContent = result.duplicate ? "Demande déjà enregistrée" : "Demande enregistrée";
+        $("#done-p").textContent = "Le chauffeur doit encore confirmer la course et le prix.";
+        go(4);
+        return;
       }
       const body = new FormData();
       for (const [key, val] of Object.entries(report())) body.append(key, val);
