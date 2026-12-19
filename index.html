@@ -489,6 +489,12 @@ footer a:hover { color: var(--yellow); }
           <button class="btn btn-y bk-send" type="submit">Réserver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="alt" href="#" id="send-sms">Ou envoyer par SMS</a>
         </div>
+        <div id="mail-help" hidden style="margin-top:12px;padding:14px;background:#fff3ce;color:#222;border-radius:10px">
+          <strong id="mail-status" role="alert"></strong>
+          <p>Vos informations sont conservées sur cette page. Pour envoyer la demande directement, ouvrez votre messagerie puis appuyez sur « Envoyer ».</p>
+          <div class="send"><a id="mail-direct" class="btn btn-k" href="#">Ouvrir mon application e-mail</a>
+          <a id="mail-wa" class="alt" href="#">Ou utiliser WhatsApp</a></div>
+        </div>
         <div hidden><div id="price"></div><p id="pnote"></p><div id="route-t"></div></div>
       </form>
 
@@ -1114,24 +1120,52 @@ const PLACES = [
   });
   let sending = false;
   async function send() {
-    let late = false;
-    if (!pt(from) || (!hourly() && !pt(to)) || !quote) { late = true; await Promise.all([ensureCoords(from), ensureCoords(to)]); await compute(); }
-    const text = message();
-    if (CONFIG.formEndpoint) {
-      const btn = $("#bk1 .bk-send"), html = btn.innerHTML;
-      btn.disabled = true; btn.textContent = "Envoi en cours…";
-      // Au-delà de 15 s sans réponse, on abandonne l'e-mail et on passe par WhatsApp : le bouton ne reste jamais bloqué
-      const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 15000);
-      try {
-        const r = await fetch(CONFIG.formEndpoint, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(report()) });
-        const j = r.ok ? await r.json().catch(() => ({})) : {};
-        if (String(j.success) === "true") { document.dispatchEvent(new Event("ubtaxi:lead")); $("#done-t").textContent = "Réservation envoyée !"; $("#done-p").textContent = "Le chauffeur vous rappelle en quelques minutes pour confirmer la course et le prix."; go(4); return; }
-      } catch (err) {} finally { clearTimeout(stop); btn.disabled = false; btn.innerHTML = html; }
-      late = true; // après l'attente, le navigateur bloque l'ouverture d'un nouvel onglet : on ouvre WhatsApp dans l'onglet courant
+    const btn = $("#bk1 .bk-send"), html = btn.innerHTML, notice = $("#mail-help");
+    notice.hidden = true;
+    btn.disabled = true;
+    btn.textContent = "Envoi par e-mail en cours…";
+    const ctl = new AbortController();
+    let stop, reason = "Impossible de confirmer l’envoi par e-mail.";
+    try {
+      if (!pt(from) || (!hourly() && !pt(to)) || !quote) {
+        await Promise.all([ensureCoords(from), ensureCoords(to)]);
+        await compute();
+      }
+      const body = new FormData();
+      for (const [key, val] of Object.entries(report())) body.append(key, val);
+      stop = setTimeout(() => ctl.abort(), 45000);
+      const r = await fetch(CONFIG.formEndpoint, {
+        method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && String(j.success) === "true") {
+        document.dispatchEvent(new Event("ubtaxi:lead"));
+        $("#done-t").textContent = "Demande envoyée !";
+        $("#done-p").textContent = "Le chauffeur doit encore confirmer la course et le prix.";
+        go(4);
+        return;
+      }
+      if (!r.ok) reason += " (Erreur " + r.status + ")";
+    } catch (err) {
+      if (ctl.signal.aborted) reason = "Délai dépassé. L’envoi par e-mail reste incertain.";
+    } finally {
+      clearTimeout(stop);
+      btn.disabled = false;
+      btn.innerHTML = html;
     }
-    if (late) location.href = wa(text); else window.open(wa(text), "_blank", "noopener");
-    go(4);
+    $("#mail-status").textContent = reason;
+    notice.hidden = false;
+    notice.scrollIntoView({block:"nearest"});
   }
+  $("#mail-direct").addEventListener("click", e => {
+    e.preventDefault();
+    if (!sending && valid3()) location.href = "mailto:" + CONFIG.formEndpoint.split("/").pop() +
+      "?subject=" + encodeURIComponent("Réservation UBR TAXI") + "&body=" + encodeURIComponent(message());
+  });
+  $("#mail-wa").addEventListener("click", e => {
+    e.preventDefault();
+    if (!sending && valid3()) location.href = wa(message());
+  });
   $$("#bk1 input").forEach(i => i.addEventListener("input", () => { i.closest(".f")?.classList.remove("bad"); if (!$$(".f.bad", i.form).length) $$(".err", i.form).forEach(x => x.classList.remove("on")); }));
   $("#send-sms").addEventListener("click", e => { e.preventDefault(); if (valid3()) location.href = "sms:" + CONFIG.phone + "?&body=" + encodeURIComponent(message()); });
   onChange();
