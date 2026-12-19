@@ -728,9 +728,11 @@ footer a:hover { color: var(--yellow); }
   else if (saved.value==='yes') enable();
   document.addEventListener('ubtaxi:lead', () => {
     if (!active) return;
-    const label = ''; // Google Ads event label for action 7951351585
-    if (label) window.gtag('event','conversion',{send_to:tag+'/'+label});
-    else window.dataLayer.push({event:'ubtaxi_lead_sent'});
+    window.gtag('event', 'conversion', {
+      send_to: tag + '/6HaaCKH-v88dEOCNjLhF',
+      value: 1.0,
+      currency: 'EUR'
+    });
   });
 })();
 </script>
