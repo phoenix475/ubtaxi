@@ -1067,14 +1067,9 @@ const PLACES = [
   function report() {
     const v = id => $("#" + id).value.trim(), h = hourly(), ret = !h && $("#o-return").checked;
     const jour = new Date(date.value + "T12:00"), a = pt(from), b = pt(to);
-    const court = jour.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) + " " + time.value;
     const lieu = (p, el) => encodeURIComponent(p ? p.lat + "," + p.lon : el.value.trim());
     const carte = h || !v("to") ? "https://www.google.com/maps/search/?api=1&query=" + lieu(a, from) : "https://www.google.com/maps/dir/?api=1&origin=" + lieu(a, from) + "&destination=" + lieu(b, to);
-    const R = {
-      _subject: "Réservation · " + court + " · " + v("from") + (h ? " · mise à disposition " + st.hours + " h" : " → " + v("to")) + " · " + v("name"),
-      _template: "table", _captcha: "false"
-    };
-    if (v("email")) R._replyto = v("email");
+    const R = {};
     R["LIEU DE PRISE EN CHARGE"] = v("from");
     R["DESTINATION"] = v("to") || "Pas de destination fixe (mise à disposition)";
     R["DATE"] = jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -1092,8 +1087,18 @@ const PLACES = [
     R["E-MAIL DU CLIENT"] = v("email") || "Non indiqué";
     R["PRÉCISIONS DU CLIENT"] = v("notes") || "Aucune";
     R[h || !v("to") ? "CARTE DU LIEU DE PRISE EN CHARGE" : "ITINÉRAIRE SUR GOOGLE MAPS"] = carte;
-    return R;
+    const message = Object.entries(R).map(([key,value]) => key + " — " + value).join("\n");
+    if (message !== lastRequest) {
+      requestRef = "UBR-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => n.toString(16).padStart(2,"0")).join("").toUpperCase();
+      lastRequest = message;
+    }
+    return {
+      _subject: "Réservation · " + date.value + " " + time.value + " · " + requestRef,
+      _captcha: "false",
+      message: "Demande à confirmer · " + requestRef + "\n\n" + message
+    };
   }
+  let lastRequest, requestRef;
   const valid3 = () => {
     const bad = [];
     if (!from.value.trim()) bad.push(from);
@@ -1131,8 +1136,9 @@ const PLACES = [
         await Promise.all([ensureCoords(from), ensureCoords(to)]);
         await compute();
       }
+      const data = report();
       const body = new FormData();
-      for (const [key, val] of Object.entries(report())) body.append(key, val);
+      for (const [key, val] of Object.entries(data)) body.append(key, val);
       stop = setTimeout(() => ctl.abort(), 45000);
       const r = await fetch(CONFIG.formEndpoint, {
         method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body
@@ -1141,7 +1147,7 @@ const PLACES = [
       if (r.ok && String(j.success) === "true") {
         document.dispatchEvent(new Event("ubtaxi:lead"));
         $("#done-t").textContent = "Demande envoyée !";
-        $("#done-p").textContent = "Le chauffeur doit encore confirmer la course et le prix.";
+        $("#done-p").textContent = "Référence " + requestRef + ". Le chauffeur doit encore confirmer la course et le prix.";
         go(4);
         return;
       }
@@ -1153,14 +1159,14 @@ const PLACES = [
       btn.disabled = false;
       btn.innerHTML = html;
     }
-    $("#mail-status").textContent = reason;
+    $("#mail-status").textContent = reason + (requestRef ? " Référence " + requestRef + "." : "");
     notice.hidden = false;
     notice.scrollIntoView({block:"nearest"});
   }
   $("#mail-direct").addEventListener("click", e => {
     e.preventDefault();
     if (!sending && valid3()) location.href = "mailto:" + CONFIG.formEndpoint.split("/").pop() +
-      "?subject=" + encodeURIComponent("Réservation UBR TAXI") + "&body=" + encodeURIComponent(message());
+      "?subject=" + encodeURIComponent(report()._subject) + "&body=" + encodeURIComponent(report().message);
   });
   $("#mail-wa").addEventListener("click", e => {
     e.preventDefault();
