@@ -988,7 +988,7 @@ const PLACES = [
     const d = inParis ? null : await km(a, b);
     const p = inParis ? P.paris * ret : Math.round(P.perKm * d) * ret + P.booking;
     ["berline", "van"].forEach(v => res[v] = p + sign);
-    showVeh(res); quote = { price: res[veh()] };
+    showVeh(res); quote = { price: res[veh()], trip: inParis ? "Dans Paris" : Math.round(d) + " km" };
     set(eur(quote.price), (inParis ? "Prix fixe dans Paris" : "Prix fixe · " + Math.round(d) + " km") + " · " + label(veh()) + (ret === 2 ? " · aller-retour" : "") + " · confirmé avant la course");
   }
 
@@ -1065,7 +1065,7 @@ const PLACES = [
     ].filter(Boolean).join("\n");
   }
   // Rapport reçu par e-mail : une ligne par information, la prise en charge en premier
-  function report() {
+  function report(plain) {
     const v = id => $("#" + id).value.trim(), h = hourly(), ret = !h && $("#o-return").checked;
     const jour = new Date(date.value + "T12:00");
     const R = {};
@@ -1090,10 +1090,19 @@ const PLACES = [
       requestRef = "UBR-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => n.toString(16).padStart(2,"0")).join("").toUpperCase();
       lastRequest = message;
     }
+    // Bon de commande : la page bon.html l'affiche à partir du lien, les données restent dans le lien (rien n'est stocké en ligne)
+    const bon = {
+      r: requestRef, f: v("from"), t: v("to"), d: date.value, h: time.value,
+      ty: R["TYPE DE COURSE"], ve: R["VÉHICULE"], pa: [[st.adults, "adulte"], [st.kids, "enfant"], [st.babies, "siège bébé"]].filter(x => x[0]).map(x => x[0] + " " + (x[0] > 1 ? x[1].replace(/^(\S+)/, "$1s") : x[1])).join(", "), b: R["BAGAGES"], s: $("#o-sign").checked ? 1 : 0,
+      fl: v("flight"), p: quote ? eur(quote.price) : "", tr: h ? st.hours + " h à disposition" : quote ? quote.trip : "À calculer",
+      n: v("name"), ph: v("phone"), e: v("email"), no: v("notes")
+    };
+    const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(bon)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const link = plain ? "" : "BON DE COMMANDE (à ouvrir) : " + new URL("bon.html#" + code, location.href).href + "\n\n";
     return {
       _subject: "Réservation · " + date.value + " " + time.value + " · " + requestRef,
       _captcha: "false",
-      message: "Demande à confirmer · " + requestRef + "\n\n" + message
+      message: "Demande à confirmer · " + requestRef + "\n\n" + link + message
     };
   }
   let lastRequest, requestRef;
@@ -1182,7 +1191,7 @@ const PLACES = [
   $("#mail-direct").addEventListener("click", e => {
     e.preventDefault();
     if (!sending && valid3()) location.href = "mailto:" + CONFIG.formEndpoint.split("/").pop() +
-      "?subject=" + encodeURIComponent(report()._subject) + "&body=" + encodeURIComponent(report().message);
+      "?subject=" + encodeURIComponent(report(true)._subject) + "&body=" + encodeURIComponent(report(true).message);
   });
   $("#mail-wa").addEventListener("click", e => {
     e.preventDefault();
