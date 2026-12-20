@@ -1065,7 +1065,7 @@ const PLACES = [
     ].filter(Boolean).join("\n");
   }
   // Rapport reçu par e-mail : une ligne par information, la prise en charge en premier
-  function report(plain) {
+  function report() {
     const v = id => $("#" + id).value.trim(), h = hourly(), ret = !h && $("#o-return").checked;
     const jour = new Date(date.value + "T12:00");
     const R = {};
@@ -1086,26 +1086,31 @@ const PLACES = [
     R["E-MAIL DU CLIENT"] = v("email") || "Non indiqué";
     R["PRÉCISIONS DU CLIENT"] = v("notes") || "Aucune";
     const message = Object.entries(R).map(([key,value]) => key + " — " + value).join("\n");
+    // Présentation de l'e-mail : une ligne par information, l'essentiel en premier, les rubriques vides retirées
+    mailRows = [
+      ["Prise en charge", v("from")], ["Destination", v("to")],
+      ["Date", jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })],
+      ["Heure", time.value.replace(":", " h ")],
+      ["Prix annoncé", quote ? eur(quote.price) : "Sur devis (prix à donner au client)"],
+      ["Client", v("name")], ["Téléphone", v("phone")], ["E-mail du client", v("email")],
+      ["Passagers", [[st.adults, "adulte"], [st.kids, "enfant"], [st.babies, "siège bébé"]].filter(x => x[0]).map(x => x[0] + " " + (x[0] > 1 ? x[1].replace(/^(\S+)/, "$1s") : x[1])).join(", ")],
+      ["Bagages", String(st.bags)], ["Véhicule", label(veh())],
+      ["Type de course", h ? "Mise à disposition, " + st.hours + " h" : ret ? "Aller-retour" : "Aller simple"],
+      ["Accueil avec pancarte", $("#o-sign").checked ? "Oui" : ""],
+      ["Vol ou train", v("flight")], ["Remarques du client", v("notes")],
+      ["Paiement", "À bord, carte ou espèces"]
+    ].filter(x => x[1]);
     if (message !== lastRequest) {
       requestRef = "UBR-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => n.toString(16).padStart(2,"0")).join("").toUpperCase();
       lastRequest = message;
     }
-    // Bon de commande : la page bon.html l'affiche à partir du lien, les données restent dans le lien (rien n'est stocké en ligne)
-    const bon = {
-      r: requestRef, f: v("from"), t: v("to"), d: date.value, h: time.value,
-      ty: R["TYPE DE COURSE"], ve: R["VÉHICULE"], pa: [[st.adults, "adulte"], [st.kids, "enfant"], [st.babies, "siège bébé"]].filter(x => x[0]).map(x => x[0] + " " + (x[0] > 1 ? x[1].replace(/^(\S+)/, "$1s") : x[1])).join(", "), b: R["BAGAGES"], s: $("#o-sign").checked ? 1 : 0,
-      fl: v("flight"), p: quote ? eur(quote.price) : "", tr: h ? st.hours + " h à disposition" : quote ? quote.trip : "À calculer",
-      n: v("name"), ph: v("phone"), e: v("email"), no: v("notes")
-    };
-    const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(bon)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    const link = plain ? "" : "BON DE COMMANDE (à ouvrir) : " + new URL("bon.html#" + code, location.href).href + "\n\n";
     return {
       _subject: "Réservation · " + date.value + " " + time.value + " · " + requestRef,
       _captcha: "false",
-      message: "Demande à confirmer · " + requestRef + "\n\n" + link + message
+      message: "Demande à confirmer · " + requestRef + "\n\n" + message
     };
   }
-  let lastRequest, requestRef;
+  let lastRequest, requestRef, mailRows = [];
   const valid3 = () => {
     const bad = [];
     if (!from.value.trim()) bad.push(from);
@@ -1159,7 +1164,8 @@ const PLACES = [
       // Deux services d'envoi indépendants, essayés l'un après l'autre : si le premier est en panne, le second prend le relais
       const routes = [];
       if (CONFIG.web3formsKey) {
-        const w = { access_key: CONFIG.web3formsKey, subject: data._subject, from_name: "UBR TAXI · réservation", message: data.message };
+        const w = { access_key: CONFIG.web3formsKey, subject: data._subject, from_name: "UBR TAXI · réservation", "Référence": requestRef };
+        for (const [key, val] of mailRows) w[key] = val;
         if ($("#email").value.trim()) w.replyto = $("#email").value.trim();
         routes.push(["https://api.web3forms.com/submit", w]);
       }
@@ -1191,7 +1197,7 @@ const PLACES = [
   $("#mail-direct").addEventListener("click", e => {
     e.preventDefault();
     if (!sending && valid3()) location.href = "mailto:" + CONFIG.formEndpoint.split("/").pop() +
-      "?subject=" + encodeURIComponent(report(true)._subject) + "&body=" + encodeURIComponent(report(true).message);
+      "?subject=" + encodeURIComponent(report()._subject) + "&body=" + encodeURIComponent(report().message);
   });
   $("#mail-wa").addEventListener("click", e => {
     e.preventDefault();
