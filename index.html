@@ -1137,12 +1137,15 @@ const PLACES = [
   });
   let sending = false;
   // Un envoi vers un service d'e-mail : réponse attendue { success: true }, abandon au-delà du délai
-  async function post(url, fields, ms) {
-    const body = new FormData();
-    for (const [key, val] of Object.entries(fields)) body.append(key, val);
+  async function post(url, fields, ms, json) {
+    // Web3Forms reçoit du JSON (les libellés accentués y restent lisibles), FormSubmit un formulaire classique
+    let body = new FormData();
+    const headers = { Accept: "application/json" };
+    if (json) { body = JSON.stringify(fields); headers["Content-Type"] = "application/json"; }
+    else for (const [key, val] of Object.entries(fields)) body.append(key, val);
     const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), ms);
     try {
-      const r = await fetch(url, { method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body });
+      const r = await fetch(url, { method: "POST", signal: ctl.signal, headers, body });
       const j = await r.json().catch(() => ({}));
       return { ok: r.ok && String(j.success) === "true", status: r.ok ? 0 : r.status };
     } catch (err) {
@@ -1167,13 +1170,13 @@ const PLACES = [
         const w = { access_key: CONFIG.web3formsKey, subject: data._subject, from_name: "UBR TAXI · réservation", "Référence": requestRef };
         for (const [key, val] of mailRows) w[key] = val;
         if ($("#email").value.trim()) w.replyto = $("#email").value.trim();
-        routes.push(["https://api.web3forms.com/submit", w]);
+        routes.push(["https://api.web3forms.com/submit", w, true]);
       }
       if (CONFIG.formEndpoint) routes.push([CONFIG.formEndpoint, data]);
       const wait = routes.length > 1 ? 15000 : 25000;
       let res = {};
-      for (const [url, fields] of routes) {
-        res = await post(url, fields, wait);
+      for (const [url, fields, json] of routes) {
+        res = await post(url, fields, wait, json);
         if (res.ok) break;
       }
       if (res.ok) {
