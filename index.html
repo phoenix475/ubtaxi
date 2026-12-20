@@ -1066,9 +1066,7 @@ const PLACES = [
   // Rapport reçu par e-mail : une ligne par information, la prise en charge en premier
   function report() {
     const v = id => $("#" + id).value.trim(), h = hourly(), ret = !h && $("#o-return").checked;
-    const jour = new Date(date.value + "T12:00"), a = pt(from), b = pt(to);
-    const lieu = (p, el) => encodeURIComponent(p ? p.lat + "," + p.lon : el.value.trim());
-    const carte = h || !v("to") ? "https://www.google.com/maps/search/?api=1&query=" + lieu(a, from) : "https://www.google.com/maps/dir/?api=1&origin=" + lieu(a, from) + "&destination=" + lieu(b, to);
+    const jour = new Date(date.value + "T12:00");
     const R = {};
     R["LIEU DE PRISE EN CHARGE"] = v("from");
     R["DESTINATION"] = v("to") || "Pas de destination fixe (mise à disposition)";
@@ -1086,7 +1084,6 @@ const PLACES = [
     R["TÉLÉPHONE DU CLIENT"] = v("phone");
     R["E-MAIL DU CLIENT"] = v("email") || "Non indiqué";
     R["PRÉCISIONS DU CLIENT"] = v("notes") || "Aucune";
-    R[h || !v("to") ? "CARTE DU LIEU DE PRISE EN CHARGE" : "ITINÉRAIRE SUR GOOGLE MAPS"] = carte;
     const message = Object.entries(R).map(([key,value]) => key + " — " + value).join("\n");
     if (message !== lastRequest) {
       requestRef = "UBR-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => n.toString(16).padStart(2,"0")).join("").toUpperCase();
