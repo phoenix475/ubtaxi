@@ -206,6 +206,9 @@ p { margin: 0; }
 .done { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 8px 4px; }
 .done .ok { width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
 .done .ok svg { width: 28px; height: 28px; }
+.done.busy .ok svg { opacity: 0; }
+.done.busy .ok { background: none; border: 5px solid #eee; border-top-color: var(--yellow); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .done h3 { font-size: 1.3rem; font-weight: 800; }
 .done p { color: var(--grey); }
 .done .btn { height: 48px; }
@@ -773,6 +776,7 @@ const CONFIG = {
   evtc: "",                         // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
   formEndpoint: "https://formsubmit.co/ajax/syllambaye492@gmail.com", // adresse qui reçoit les réservations (FormSubmit)
+  mailScript: "",                   // adresse du script Google qui envoie l'e-mail mis en page (vide = non utilisé)
   web3formsKey: "cb2b75fe-c7f7-4717-bfbc-85060eb9eab3", // clé Web3Forms de la même adresse : si elle est remplie, l'envoi passe d'abord par Web3Forms, FormSubmit sert de secours
   googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à ubrtaxi.com ; vide = service gratuit de l'État
   miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
@@ -1100,17 +1104,27 @@ const PLACES = [
       ["Vol ou train", v("flight")], ["Remarques du client", v("notes")],
       ["Paiement", "À bord, carte ou espèces"]
     ].filter(x => x[1]);
+    const row = k => (mailRows.find(x => x[0] === k) || [])[1] || "";
+    mailData = {
+      site: "ubrtaxi.com", ref: requestRef, from: v("from"), to: v("to"),
+      date: row("Date").replace(/^./, c => c.toUpperCase()), time: row("Heure"),
+      when: jour.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) + " " + time.value,
+      price: quote ? eur(quote.price) : "", trip: h ? st.hours + " h à disposition" : quote && quote.trip || "",
+      passengers: row("Passagers"), bags: row("Bagages"), vehicle: row("Véhicule"), type: row("Type de course"),
+      sign: $("#o-sign").checked ? "1" : "", flight: v("flight"), notes: v("notes"), name: v("name"), phone: v("phone"), email: v("email")
+    };
     if (message !== lastRequest) {
       requestRef = "UBR-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => n.toString(16).padStart(2,"0")).join("").toUpperCase();
       lastRequest = message;
     }
+    mailData.ref = requestRef;
     return {
       _subject: "Réservation · " + date.value + " " + time.value + " · " + requestRef,
       _captcha: "false",
       message: "Demande à confirmer · " + requestRef + "\n\n" + message
     };
   }
-  let lastRequest, requestRef, mailRows = [];
+  let lastRequest, requestRef, mailRows = [], mailData = {};
   const valid3 = () => {
     const bad = [];
     if (!from.value.trim()) bad.push(from);
@@ -1137,15 +1151,15 @@ const PLACES = [
   });
   let sending = false;
   // Un envoi vers un service d'e-mail : réponse attendue { success: true }, abandon au-delà du délai
-  async function post(url, fields, ms, json) {
+  async function post(url, fields, ms, mode) {
     // Web3Forms reçoit du JSON (les libellés accentués y restent lisibles), FormSubmit un formulaire classique
     let body = new FormData();
     const headers = { Accept: "application/json" };
-    if (json) { body = JSON.stringify(fields); headers["Content-Type"] = "application/json"; }
+    if (mode) { body = JSON.stringify(fields); headers["Content-Type"] = mode === "text" ? "text/plain;charset=utf-8" : "application/json"; }
     else for (const [key, val] of Object.entries(fields)) body.append(key, val);
     const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), ms);
     try {
-      const r = await fetch(url, { method: "POST", signal: ctl.signal, headers, body });
+      const r = await fetch(url, { method: "POST", signal: ctl.signal, headers, body, keepalive: true });
       const j = await r.json().catch(() => ({}));
       return { ok: r.ok && String(j.success) === "true", status: r.ok ? 0 : r.status };
     } catch (err) {
@@ -1157,42 +1171,49 @@ const PLACES = [
     notice.hidden = true;
     btn.disabled = true;
     btn.textContent = "Envoi par e-mail en cours…";
+    // L'écran de confirmation s'affiche dès l'appui : le client voit tout de suite que sa demande part
+    $("#done-t").textContent = "Envoi de votre demande…";
+    $("#done-p").textContent = "Un instant, elle est transmise au chauffeur.";
+    $("#bk4").classList.add("busy"); $("#again").hidden = true;
+    go(4);
     let reason = "Impossible de confirmer l’envoi par e-mail.";
     try {
       if (!pt(from) || (!hourly() && !pt(to)) || !quote) {
-        await Promise.all([ensureCoords(from), ensureCoords(to)]);
-        await compute();
+        // Prix pas encore calculé : on lui laisse 2,5 s au plus, sinon la demande part « sur devis »
+        await Promise.race([Promise.all([ensureCoords(from), ensureCoords(to)]).then(compute).catch(() => {}), new Promise(ok => setTimeout(ok, 2500))]);
       }
       const data = report();
       // Deux services d'envoi indépendants, essayés l'un après l'autre : si le premier est en panne, le second prend le relais
       const routes = [];
+      if (CONFIG.mailScript) routes.push([CONFIG.mailScript, mailData, "text"]);
       if (CONFIG.web3formsKey) {
         const w = { access_key: CONFIG.web3formsKey, subject: data._subject, from_name: "UBR TAXI · réservation", "Référence": requestRef };
         for (const [key, val] of mailRows) w[key] = val;
         if ($("#email").value.trim()) w.replyto = $("#email").value.trim();
-        routes.push(["https://api.web3forms.com/submit", w, true]);
+        routes.push(["https://api.web3forms.com/submit", w, "json"]);
       }
       if (CONFIG.formEndpoint) routes.push([CONFIG.formEndpoint, data]);
-      const wait = routes.length > 1 ? 15000 : 25000;
+      const wait = routes.length > 1 ? 12000 : 25000;
       let res = {};
-      for (const [url, fields, json] of routes) {
-        res = await post(url, fields, wait, json);
+      for (const [url, fields, mode] of routes) {
+        res = await post(url, fields, wait, mode);
         if (res.ok) break;
       }
       if (res.ok) {
         document.dispatchEvent(new Event("ubtaxi:lead"));
         $("#done-t").textContent = "Demande envoyée !";
         $("#done-p").textContent = "Référence " + requestRef + ". Le chauffeur doit encore confirmer la course et le prix.";
-        go(4);
         return;
       }
       if (res.late) reason = "Délai dépassé. L’envoi par e-mail reste incertain.";
       else if (res.status) reason += " (Erreur " + res.status + ")";
     } catch (err) {
     } finally {
+      $("#bk4").classList.remove("busy"); $("#again").hidden = false;
       btn.disabled = false;
       btn.innerHTML = html;
     }
+    go(1);
     $("#mail-status").textContent = reason + (requestRef ? " Référence " + requestRef + "." : "");
     notice.hidden = false;
     notice.scrollIntoView({block:"nearest"});
