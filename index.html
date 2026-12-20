@@ -773,6 +773,7 @@ const CONFIG = {
   evtc: "",                         // numéro d'inscription au registre VTC
   siret: "",                         // SIRET (vide = masqué)
   formEndpoint: "https://formsubmit.co/ajax/syllambaye492@gmail.com", // adresse qui reçoit les réservations (FormSubmit)
+  web3formsKey: "",                 // clé Web3Forms de la même adresse : si elle est remplie, l'envoi passe d'abord par Web3Forms, FormSubmit sert de secours
   googleKey: "AIzaSyDTtG4iviboBf7bzZ5uVPvpfhbSkovwzpQ", // clé Google (Places + Routes), limitée à ubrtaxi.com ; vide = service gratuit de l'État
   miseADisposition: true,           // true = le client peut réserver le chauffeur à l'heure ; false = option retirée partout
   pricing: {
@@ -1121,38 +1122,56 @@ const PLACES = [
     try { await send(); } finally { sending = false; }
   });
   let sending = false;
+  // Un envoi vers un service d'e-mail : réponse attendue { success: true }, abandon au-delà du délai
+  async function post(url, fields, ms) {
+    const body = new FormData();
+    for (const [key, val] of Object.entries(fields)) body.append(key, val);
+    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body });
+      const j = await r.json().catch(() => ({}));
+      return { ok: r.ok && String(j.success) === "true", status: r.ok ? 0 : r.status };
+    } catch (err) {
+      return { ok: false, late: ctl.signal.aborted };
+    } finally { clearTimeout(stop); }
+  }
   async function send() {
     const btn = $("#bk1 .bk-send"), html = btn.innerHTML, notice = $("#mail-help");
     notice.hidden = true;
     btn.disabled = true;
     btn.textContent = "Envoi par e-mail en cours…";
-    const ctl = new AbortController();
-    let stop, reason = "Impossible de confirmer l’envoi par e-mail.";
+    let reason = "Impossible de confirmer l’envoi par e-mail.";
     try {
       if (!pt(from) || (!hourly() && !pt(to)) || !quote) {
         await Promise.all([ensureCoords(from), ensureCoords(to)]);
         await compute();
       }
       const data = report();
-      const body = new FormData();
-      for (const [key, val] of Object.entries(data)) body.append(key, val);
-      stop = setTimeout(() => ctl.abort(), 45000);
-      const r = await fetch(CONFIG.formEndpoint, {
-        method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === "true") {
+      // Deux services d'envoi indépendants, essayés l'un après l'autre : si le premier est en panne, le second prend le relais
+      const routes = [];
+      if (CONFIG.web3formsKey) {
+        const w = { access_key: CONFIG.web3formsKey, subject: data._subject, from_name: "UBR TAXI · réservation", message: data.message };
+        if ($("#email").value.trim()) w.replyto = $("#email").value.trim();
+        routes.push(["https://api.web3forms.com/submit", w]);
+      }
+      if (CONFIG.formEndpoint) routes.push([CONFIG.formEndpoint, data]);
+      const wait = routes.length > 1 ? 15000 : 25000;
+      let res = {};
+      for (const [url, fields] of routes) {
+        res = await post(url, fields, wait);
+        if (res.ok) break;
+      }
+      if (res.ok) {
         document.dispatchEvent(new Event("ubtaxi:lead"));
         $("#done-t").textContent = "Demande envoyée !";
         $("#done-p").textContent = "Référence " + requestRef + ". Le chauffeur doit encore confirmer la course et le prix.";
         go(4);
         return;
       }
-      if (!r.ok) reason += " (Erreur " + r.status + ")";
+      if (res.late) reason = "Délai dépassé. L’envoi par e-mail reste incertain.";
+      else if (res.status) reason += " (Erreur " + res.status + ")";
     } catch (err) {
-      if (ctl.signal.aborted) reason = "Délai dépassé. L’envoi par e-mail reste incertain.";
     } finally {
-      clearTimeout(stop);
       btn.disabled = false;
       btn.innerHTML = html;
     }
